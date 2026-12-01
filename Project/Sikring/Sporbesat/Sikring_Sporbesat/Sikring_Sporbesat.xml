@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/sekt/GitHub/Modeltog-Sikringsanlaeg/Project/Sikring/Sporbesat/Sikring_Sporbesat/Sikring_Sporbesat.kicad_sch</source>
-    <date>2026-11-08T15:08:09</date>
+    <date>2026-11-28T21:18:36</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/Sikring_Sporbesat/" tstamps="/">
       <title_block>
@@ -1138,6 +1138,7 @@
       <fields>
         <field name="Sim.Device">PNP</field>
         <field name="Sim.Pins">1=B 2=E 3=C</field>
+        <field name="Mouser No:">621-BC857CQ-7-F</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet">https://4donline.ihs.com/images/VipMasterIC/IC/DIOD/DIOD-S-A0008363790/DIOD-S-A0008363790-1.pdf?hkey=CECEF36DEECDED6468708AAF2E19C0C6</field>
         <field name="Description">Bipolar Transistors - BJT General Purpose Transistor SOT23 T&amp;R 3K - Mouser Part No 621-BC857CQ-7-F</field>
@@ -1145,6 +1146,7 @@
       <libsource lib="Transistor_BJT" part="BC857" description="0.1A Ic, 45V Vce, PNP Transistor, SOT-23"/>
       <property name="Sim.Device" value="PNP"/>
       <property name="Sim.Pins" value="1=B 2=E 3=C"/>
+      <property name="Mouser No:" value="621-BC857CQ-7-F"/>
       <property name="Sheetname" value="Sporbesat_Sensor"/>
       <property name="Sheetfile" value="Sikring_Sensor.kicad_sch"/>
       <property name="ki_keywords" value="PNP transistor"/>
@@ -1169,6 +1171,7 @@
       <fields>
         <field name="Sim.Device">NPN</field>
         <field name="Sim.Pins">1=B 2=E 3=C</field>
+        <field name="Mouser No:">Mouser No: 637-BC847A</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet">https://diotec.com/request/datasheet/bc846.pdf</field>
         <field name="Description">Bipolar Transistors - BJT BJT, SOT-23, 45V, 100mA, NPN - Mouser Part No 637-BC847A</field>
@@ -1176,6 +1179,7 @@
       <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
       <property name="Sim.Device" value="NPN"/>
       <property name="Sim.Pins" value="1=B 2=E 3=C"/>
+      <property name="Mouser No:" value="Mouser No: 637-BC847A"/>
       <property name="Sheetname" value="Sporbesat_Sensor"/>
       <property name="Sheetfile" value="Sikring_Sensor.kicad_sch"/>
       <property name="ki_keywords" value="NPN Small Signal Transistor"/>
@@ -2616,11 +2620,13 @@
       <datasheet>http://www.soselectronic.cz/a_info/resource/d/pc817.pdf</datasheet>
       <description>DC Quad Optocoupler, Vce 35V, CTR 50-300%, DIP16</description>
       <fields>
+        <field name="Mouser No:">782-ILQ621GB-X017T</field>
         <field name="Footprint">Package_DIP:DIP-16_W7.62mm</field>
         <field name="Datasheet">http://www.soselectronic.cz/a_info/resource/d/pc817.pdf</field>
         <field name="Description">DC Quad Optocoupler, Vce 35V, CTR 50-300%, DIP16</field>
       </fields>
       <libsource lib="Isolator" part="PC847" description="DC Quad Optocoupler, Vce 35V, CTR 50-300%, DIP16"/>
+      <property name="Mouser No:" value="782-ILQ621GB-X017T"/>
       <property name="Sheetname" value="Sporbesat_Sensor"/>
       <property name="Sheetfile" value="Sikring_Sensor.kicad_sch"/>
       <property name="ki_keywords" value="NPN DC Quad Optocoupler"/>
