@@ -9,7 +9,7 @@
 * **Strøm og kontrol**: 3V3 (3,3 V forsyning), GND (jord) og EN (Enable/Reset – trækkes lav for at genstarte modulet). Logikniveauet på alle GPIO-ben er **3,3 V** (ikke 5 V-tolerant).
 * **Sikre standard-GPIO'er**: GPIO 4, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32 og 33 kan bruges frit som både input og output uden at forstyrre opstarten.
 * **Kun input (Input-only)**: GPIO 34, 35, 36 (SENSOR_VP) og 39 (SENSOR_VN) kan kun læse signaler (f.eks. analoge sensorer via ADC1). De har ingen interne pull-up/pull-down-modstande og kan ikke bruges som output.
-* **Strapping-ben (forsigtig ved opstart)**: GPIO 0, 2, 5, 12 og 15 bestemmer chippen opstartstilstand (boot mode). Undgå at trække dem høje eller lave med eksterne komponenter under opstart.
+* **Strapping-ben (forsigtig ved opstart)**: GPIO 0, 2, 5, 12 og 15 bestemmer chippen opstartstilstand (boot mode). Undgå at trække dem høje eller lave med eksterne komponenter under opstart. **NB!** GPIO2 har LED D2 forbundet.
 * **Interne Flash-ben (må IKKE bruges)**: GPIO 6 til 11 (CLK, SD0, SD1, SD2, SD3, CMD) er forbundet til modulets indbyggede SPI-flashhukommelse og vil få ESP32'en til at gå ned, hvis du tilslutter noget til dem.
 
 ### Standardfunktioner (kommunikation og analog)
@@ -59,9 +59,22 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
 ### YAML - ESPHome
 
 ```yaml
+substitutions:
+
+# esphome
+  esphome_name: "esp32-wiz850io"
+  esphome_friendly_name: "ESP32 WIZ850io"
+
+# I2C Port settings  
+  i2c_sda: "21"
+  i2c_scl: "22"
+  i2c_scan: "true"
+  i2c_id: "bus_a"
+  i2c_frequency: "100kHz"
+
 esphome:
-  name: esp32-wiz850io
-  friendly_name: ESP32 WIZ850io
+  name: ${esphome_name}
+  friendly_name: ${esphome_friendly_name}
 
 esp32:
   board: esp32dev
@@ -75,9 +88,25 @@ ethernet:
   clk_pin: GPIO18
   mosi_pin: GPIO23
   miso_pin: GPIO19
-  cs_pin: GPIO16        # Flyttet fra GPIO5 til GPIO16 
+  cs_pin: GPIO16
   interrupt_pin: GPIO4
   reset_pin: GPIO25
+
+i2c:
+  - id: ${i2c_id}
+    sda: ${i2c_sda}
+    scl: ${i2c_scl}
+    scan: ${i2c_scan}  
+    frequency: ${i2c_frequency}
+
+web_server:
+  port: 80
+  version: 3
+  include_internal: true
+  auth:
+    username: "admin"
+    password: "1234567890"
+  local: true
 
 logger:
 
@@ -89,7 +118,7 @@ ota:
   - platform: esphome
     encryption:
 
-# 1 stk. switch (udgang) på GPIO 2
+# 1 stk. switch (udgang) på GPIO 2 (LED D2)
 switch:
   - platform: gpio
     pin: GPIO2
