@@ -56,31 +56,6 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
 |5|I|RSTn|Hardware reset input (active low, ≥ 500 µs)|
 |6|O|MISO|SPI Master-In / Slave-Out|
 
-### Electrical Characteristics
-
-#### DC Charracteristics
-
-|Symbol|Parameter|Pins|Min|Typ|Max|Unit|
-|:---|:---|:---|:---|:---|:---|:---|
-|VDD|Supply voltage|3.3 V|2.97|3.3|3.63|V|
-|VIH|High-level input|ALL|0.7×Vcc|–|5.5|V|
-|VIL|Low-level input|ALL|–0.3|–|0.3×Vcc|V|
-|VOH|High-level output|ALL|2.9|3.3|–|V|
-|VOL|Low-level output|ALL|0.0|–|0.52|V|
-|IDD|Supply current (Normal)|3.3 V|–|141|–|mA|
-|IPD|Supply current (Power-down)|3.3 V|–|13|–|mA|
-
-#### Power Dissipation
-
-|Condition|Min|Typ|Max|Unit|
-|:---|:---:|:---:|:---:|:---:|
-|100 Mb/s Link|–|135|–|mA|
-|10 Mb/s Link|–|80|–|mA|
-|Unlink (Auto-negotiation)|62|–|75|mA|
-|100 Mb/s Tx|137|–|141|mA|
-|10 Mb/s Tx|–|83|–|mA|
-|Power-down|–|13|–|mA|
-
 ### YAML - ESPHome
 
 ```yaml
