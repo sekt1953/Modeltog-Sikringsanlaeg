@@ -14,7 +14,7 @@
 * Der er også til føjet en MCP23017, som skal tage sig af Sporbesat sensorne.
 * opsætningen at MCP23017, viser også hvordan man kan genbruge en ESPHome Package.
 * Web-Serveren's brugernavn & Password er flyttet til ESPHome's secrets.yaml fil
-* Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
+* Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md) 
 
 ## Sådan tænder en ESP en Home Assistant gruppe
 
