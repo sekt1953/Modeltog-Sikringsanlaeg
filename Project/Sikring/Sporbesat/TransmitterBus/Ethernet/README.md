@@ -16,7 +16,13 @@
 * Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
 * Web-Serveren's brugernavn & Password er flyttet til ESPHome's secrets.yaml fil
 
-## Kald homeassistant script med parameter
+## Sådan tænder en ESP en HomeAssistant Gruppe
+
+* mcp23017_input.yaml koden ændres til ved input low at tænde  en homeassistant gruppe
+* Link til siden [Sådan tænder en ESP en HomeAssistant Gruppe](./SådanTænderESP_HomeAssistantGruppe.md)
+
+## Kald homeassistant script med parameter tilføjet
 
 * on_release vil jeg gerne kalde et homeassistant script med 2 parameter
+* Nu begynder koden at blive rigtig lang så det er rart ikke ak skulle indsætte kopi med små ændringer, men bare tilføje parameter.
 * Link til siden [Kald homeassistant script med parameter](./KaldHomeassistantScriptMedParameter.md)
