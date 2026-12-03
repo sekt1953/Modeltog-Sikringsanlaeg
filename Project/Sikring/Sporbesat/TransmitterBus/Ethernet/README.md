@@ -27,4 +27,4 @@
 * on_release vil jeg gerne kalde et homeassistant script med 2 parameter
 * on_release er ikke så simpel at vi kan bare slukke den røde lampe, vi skal måske tænde den grønne, hvis sporet indgår i en togvej, eller måske opløse en togvej, derfor vil jeg kalde et HA-Script med parameter, og få den rette handling udført.
 * Nu begynder koden at blive rigtig lang så det er rart ikke at skulle indsætte kopi med små ændringer, men bare tilføje parameter.
-* Link til siden [Kald homeassistant script med parameter](./KaldHomeassistantScriptMedParameter.md)
+* Link til siden [Kald Home Assistant script med parameter](./KaldHomeassistantScriptMedParameter.md)
