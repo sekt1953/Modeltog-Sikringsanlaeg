@@ -15,3 +15,6 @@
 * opsætningen at MCP23017, viser også hvordan man kan genbruge en ESPHome Package.
 * Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
 * Web-Serveren's brugernavn & Password er flyttet til ESPHome's secrets.yaml fil
+
+## Sådan tænder en ESP en HomeAssistant Gruppe
+
