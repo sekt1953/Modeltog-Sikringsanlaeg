@@ -61,16 +61,26 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
 ```yaml
 substitutions:
 
-# esphome
+# esphome name
   esphome_name: "esp32-wiz850io"
   esphome_friendly_name: "ESP32 WIZ850io"
 
-# I2C Port settings  
+# I2C Settings
   i2c_sda: "21"
   i2c_scl: "22"
   i2c_scan: "true"
   i2c_id: "bus_a"
   i2c_frequency: "100kHz"
+
+# Kablet Ethernet via WIZ850io (W5500) - Wi-Fi er automatisk slukket
+# GPIO 0, 2, 5, 12 og 15 er helt uberørte
+  eth_type: W5500
+  eth_clk: GPIO18
+  eth_mosi: GPIO23
+  eth_miso: GPIO19
+  eth_cs: GPIO16
+  eth_interrupt: GPIO4
+  eth_reset: GPIO25
 
 esphome:
   name: ${esphome_name}
@@ -81,16 +91,14 @@ esp32:
   framework:
     type: esp-idf
 
-# Kablet Ethernet via WIZ850io (W5500) - Wi-Fi er automatisk slukket
-# GPIO 0, 2, 5, 12 og 15 er helt uberørte
 ethernet:
-  type: W5500
-  clk_pin: GPIO18
-  mosi_pin: GPIO23
-  miso_pin: GPIO19
-  cs_pin: GPIO16
-  interrupt_pin: GPIO4
-  reset_pin: GPIO25
+  type: ${eth_type}
+  clk_pin: ${eth_clk}
+  mosi_pin: ${eth_mosi}
+  miso_pin: ${eth_miso}
+  cs_pin: ${eth_cs}
+  interrupt_pin: ${eth_interrupt}
+  reset_pin: ${eth_reset}
 
 i2c:
   - id: ${i2c_id}
