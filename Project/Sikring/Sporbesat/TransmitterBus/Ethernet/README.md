@@ -16,13 +16,15 @@
 * Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
 * Web-Serveren's brugernavn & Password er flyttet til ESPHome's secrets.yaml fil
 
-## Sådan tænder en ESP en HomeAssistant Gruppe
+## Sådan tænder en ESP en Home Assistant gruppe
 
 * mcp23017_input.yaml koden ændres til ved input low at tænde  en homeassistant gruppe
+* jeg tænker her på når et spor bliver besat skal vi have de løde lamper til at tænde i sporet, der kan være flere i samme spor, så jeg bruger en HA-Gruppe til at tænde dem.
 * Link til siden [Sådan tænder en ESP en HomeAssistant Gruppe](./SådanTænderESP_HomeAssistantGruppe.md)
 
-## Kald homeassistant script med parameter tilføjet
+## Kald Home Assistant script med parameter tilføjet
 
 * on_release vil jeg gerne kalde et homeassistant script med 2 parameter
-* Nu begynder koden at blive rigtig lang så det er rart ikke ak skulle indsætte kopi med små ændringer, men bare tilføje parameter.
+* on_release er ikke så simpel at vi kan bare slukke den røde lampe, vi skal måske tænde den grønne, hvis sporet indgår i en togvej, eller måske opløse en togvej, derfor vil jeg kalde et HA-Script med parameter, og få den rette handling udført.
+* Nu begynder koden at blive rigtig lang så det er rart ikke at skulle indsætte kopi med små ændringer, men bare tilføje parameter.
 * Link til siden [Kald homeassistant script med parameter](./KaldHomeassistantScriptMedParameter.md)
