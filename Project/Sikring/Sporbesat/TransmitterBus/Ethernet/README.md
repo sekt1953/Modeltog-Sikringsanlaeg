@@ -16,5 +16,7 @@
 * Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
 * Web-Serveren's brugernavn & Password er flyttet til ESPHome's secrets.yaml fil
 
-## Sådan tænder en ESP en HomeAssistant Gruppe
+## Kald homeassistant script med parameter
 
+* on_release vil jeg gerne kalde et homeassistant script med 2 parameter
+* Link til siden [Kald homeassistant script med parameter](./KaldHomeassistantScriptMedParameter.md)
