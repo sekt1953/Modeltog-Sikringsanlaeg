@@ -1,6 +1,6 @@
 # Kald homeassistant script med parameter
 
-## on_release vil jeg gerne kalde et homeassistant script med 2 parameter
+## on_release - vil jeg gerne have til at kalde et homeassistant script med 2 parameter
 
 Det kan du sagtens. Når indgangen går tilbage til HIGH (slipper LOW), udløses on_release. Herfra kan du kalde et Home Assistant-script med homeassistant.action (tidligere homeassistant.service) og sende parametre med under data:.
 
