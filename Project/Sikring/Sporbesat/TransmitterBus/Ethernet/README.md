@@ -32,4 +32,8 @@
 ## PCA9685 som signal pwm styring
 
 * her er eksamble på flere signaler på den samme esp
+* Her er et samlet eksempel på, hvordan din hovedfil (esp32-wiz850io.yaml) ser ud, når du har flere forskellige DSB Epoke III-signaler på den samme ESP32. For at dække en typisk dansk station i Epoke III er her både:
+  * Et 3-lys indkørselssignal (dsb_lyssignal_3lys.yaml)
+  * Et 2-lys udkørselssignal (dsb_lyssignal_2lys.yaml – ny lille fil herunder)
+  * Et 1-vinget armsignal på servo (dsb_vingesignal_1arm.yaml)
 * Link til siden [PCA9685 som signal pwm styring](./pca9685_signal.md)
