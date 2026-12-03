@@ -1,0 +1,17 @@
+# ESPHome med Ethernet med WIZ850io
+
+## Her er en basic opsætning af ESP32 Wroom32D & WIZ850io
+
+* Her bliver vist brug af substitutions,
+* Her er vist en Switch, som kan tænde og slukke (LED D2) fra HomeAssistant
+* Her er vist en Button, så man fra HomeAssistant kan Restarte ESP32
+* Her er en Webserver, med brugernavn og password
+* link til siden [Test af ESP32-Wroom32D & wiz850io](./esp32-wiz850io.md)
+
+## Hvordan man kan bruge ESPHome Packages format
+
+* Her forsøger vi at pakke det hele ned i [ESPHome Packages](https://esphome.io/components/packages/), så det hele bliver mere medgørlig når koden volser.
+* Der er også til føjet en MCP23017, som skal tage sig af Sporbesat sensorne.
+* opsætningen at MCP23017, viser også hvordan man kan genbruge en ESPHome Package.
+* Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
+* Web-Serveren's brugernavn & Password er flyttet til ESPHome's secrets.yaml fil
