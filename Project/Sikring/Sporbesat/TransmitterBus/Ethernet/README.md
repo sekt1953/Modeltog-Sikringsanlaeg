@@ -28,3 +28,8 @@
 * on_release er ikke så simpel at vi kan bare slukke den røde lampe, vi skal måske tænde den grønne, hvis sporet indgår i en togvej, eller måske opløse en togvej, derfor vil jeg kalde et HA-Script med parameter, og få den rette handling udført.
 * Nu begynder koden at blive rigtig lang så det er rart ikke at skulle indsætte kopi med små ændringer, men bare tilføje parameter.
 * Link til siden [Kald Home Assistant script med parameter](./KaldHomeassistantScriptMedParameter.md)
+
+## PCA9685 som signal pwm styring
+
+* her er eksamble på flere signaler på den samme esp
+* Link til siden [PCA9685 som signal pwm styring](./pca9685_signal.md)
