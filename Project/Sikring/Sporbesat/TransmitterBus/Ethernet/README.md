@@ -10,7 +10,7 @@
 
 ## Hvordan man kan bruge ESPHome Packages format
 
-* Her forsøger vi at pakke det hele ned i [ESPHome Packages](https://esphome.io/components/packages/), så det hele bliver mere medgørlig når koden volser.
+* Her forsøger vi at pakke det hele ned i [ESPHome Packages](https://esphome.io/components/packages/), så det hele bliver mere medgørlig når koden vokser.
 * Der er også til føjet en MCP23017, som skal tage sig af Sporbesat sensorne.
 * opsætningen at MCP23017, viser også hvordan man kan genbruge en ESPHome Package.
 * Link tiol siden [Sådan kan det se ud hvis vi bruger ESPHome Packages format](./ESPHomePackagesFormat.md)
