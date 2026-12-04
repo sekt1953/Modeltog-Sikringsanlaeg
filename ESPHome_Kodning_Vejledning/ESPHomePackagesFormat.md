@@ -29,7 +29,6 @@ config
   │    ├─ esp32-wiz850io.yaml
   │    │
   │    └─ secrets.yaml
-  │    
   ├─ tts
   │    ├─ 
   │    └─
@@ -42,7 +41,6 @@ config
   ├─ scripts.yaml
   └─ secrets.yaml
 ```
-
 
 ## 1. Package-filen: packages/wiz850io_ethernet.yaml
 
