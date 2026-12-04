@@ -1,8 +1,10 @@
-# Test af ESP32-Wroom32D & wiz850io
+# Test af ESP32-Wroom-32D & WIZ850io
 
 ## ESP32-WROOM-D32 dev
 
-![1035x637.jpeg](../Images/77ead2a2a7d13b189ad9b6ba24c1d55b2c3e4645_2_1035x637.jpeg)
+![ESP32-Wroom-32D Pinout](../Images/77ead2a2a7d13b189ad9b6ba24c1d55b2c3e4645_2_1035x637.jpeg)
+
+* Datasheet: [https://documentation.espressif.com/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf](https://documentation.espressif.com/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf)
 
 ### Vigtigste ben-kategorier på ESP32-WROOM-32D
 
@@ -30,9 +32,9 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
 
 |Pinout|Footprint|
 |:---:|:---:|
-|![WIZ850io](../Images/Skærmbillede%20fra%202026-12-02%2020-40-20.png)|![2020-50-13.png](../Images/Skærmbillede%20fra%202026-12-02%2020-50-13.png)|
+|![WIZ850io Pinout](../Images/Skærmbillede%20fra%202026-12-02%2020-40-20.png)|![WIZ850io Footprint](../Images/Skærmbillede%20fra%202026-12-02%2020-50-13.png)|
 
-* Kilde: [https://wiznet.io/products/ethernet-modules/wiz850io](https://wiznet.io/products/ethernet-modules/wiz850io)
+* Datasheet: [https://wiznet.io/products/ethernet-modules/wiz850io](https://wiznet.io/products/ethernet-modules/wiz850io)
 
 ### J1 - SPI interface
 
