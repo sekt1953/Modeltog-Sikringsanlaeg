@@ -15,6 +15,35 @@
 * Hvis du sletter eth_cs fra hovedfilen, falder den tilbage på GPIO16.
 * Du kan altså trygt lade substitutions blive stående i packages/wiz850io_ethernet.yaml som en sikkerhedsnet-standard, og samtidig have dem stående i din hovedfil for overblikkets skyld.
 
+### Filstrukturen for Home Assistant & ESPHome med Packages
+
+```text
+config
+  ├─ esphome
+  │    ├─ packages
+  │    │    ├─ wiz850io_ethernet.yaml
+  │    │    ├─ web_server.yaml
+  │    │    ├─ mcp23017_input.yaml
+  │    │    └─ dsb_lyssignal_2lys.yaml
+  │    │
+  │    ├─ esp32-wiz850io.yaml
+  │    │
+  │    └─ secrets.yaml
+  │    
+  ├─ tts
+  │    ├─ 
+  │    └─
+  ├─ www
+  │    ├─ 
+  │    └─
+  ├─ automations.yaml
+  ├─ configuration.yaml
+  ├─ scenes.yaml
+  ├─ scripts.yaml
+  └─ secrets.yaml
+```
+
+
 ## 1. Package-filen: packages/wiz850io_ethernet.yaml
 
 * Denne fil indeholder standardværdier (substitutions) for dine pins samt selve ethernet-konfigurationen. 
