@@ -24,7 +24,10 @@ config
   │    │    ├─ wiz850io_ethernet.yaml
   │    │    ├─ web_server.yaml
   │    │    ├─ mcp23017_input.yaml
-  │    │    └─ dsb_lyssignal_2lys.yaml
+  │    │    ├─ dsb_lyssignal_2lys.yaml
+  │    │    ├─ dsb_dvaerg_2lys.yaml
+  │    │    ├─ dsb_dvaerg_3lys.yaml
+  │    │    └─ dsb_vingesignal_2arm.yaml
   │    │
   │    ├─ esp32-wiz850io.yaml
   │    │
