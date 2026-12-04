@@ -71,7 +71,7 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
   * Never reuse encryption keys across devices
   * If a device is compromised, regenerate its key immediately
 
-#### /config/esphome/secrets.yaml
+#### /config/esphome/secrets.yaml 
 
 ```yaml
 api_key_omjk: "d16mbkM2RJSpMhjFDOlHcgmfLl5s4tUTXPLklr/arAo="
