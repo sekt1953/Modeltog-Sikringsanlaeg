@@ -1,6 +1,6 @@
 # Vejledning i kodning med ESPHome
 
-## Ethernet interface (LAN 100Mb) med WIZ850io
+## Ethernet interface (LAN 10/100Mb) med WIZ850io
 
 ### Her er en basic opsætning af ESP32-Wroom-32D & WIZ850io
 
