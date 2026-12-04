@@ -74,7 +74,7 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
 #### /config/esphome/secrets.yaml 
 
 ```yaml
-api_key_omjk: "d16mbkM2RJSpMhjFDOlHcgmfLl5s4tUTXPLklr/arAo="
+api_key_omjk: "d16mbkM2RJSpMhjFDOlHcgmfLl5s4tUTXPLklr/arAo=" # Brug IKKE denne KEY, lav en ny!!!
 ```
 
 #### /config/esphome/esp32-wiz850io.yaml
