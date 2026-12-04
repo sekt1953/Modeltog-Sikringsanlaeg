@@ -58,7 +58,26 @@ Bruger du selve ESP32-WROOM-32D-modulet på et eget printkort, eller et udviklin
 |5|I|RSTn|Hardware reset input (active low, ≥ 500 µs)|
 |6|O|MISO|SPI Master-In / Slave-Out|
 
-### YAML - ESPHome
+### ESPHome Kode
+
+* API, OTA encryption & key's Læs mere her:
+  * [Encryption:](https://esphome.io/components/ota/esphome/#encryption)
+  * [Generate a unique encryption key:](https://esphome.io/components/api/#configuration-variables)
+* Using secrets.yaml Læs mere her:
+  * [Using secrets.yaml:](https://esphome.io/guides/security_best_practices/#using-secrets-yaml)
+* Best practices:
+  * Generate a unique encryption key for each device - see the [API component documentation](https://esphome.io/components/api/#configuration-variables) for an on-demand key generator
+  * Store keys in **secrets.yaml (never commit this file to version control)**; the ***device_name__encryption_key*** name follows the ***<hostname>__<base>*** shape the Device Builder writes, see Using secrets.yaml
+  * Never reuse encryption keys across devices
+  * If a device is compromised, regenerate its key immediately
+
+#### secrets.yaml
+
+```yaml
+api_key_omjk: "d16mbkM2RJSpMhjFDOlHcgmfLl5s4tUTXPLklr/arAo="
+```
+
+#### esp32-wiz850io.yaml
 
 ```yaml
 substitutions:
@@ -120,11 +139,6 @@ web_server:
 
 logger:
 
-# API, OTA encryption & key's Læs mere her:
-#   https://esphome.io/components/ota/esphome/#encryption
-#   https://esphome.io/components/api/#configuration-variables
-# Using secrets.yaml Læs mere her:
-#   https://esphome.io/guides/security_best_practices/#using-secrets-yaml
 api:
   encryption:
     key: !secret api_key_omjk
