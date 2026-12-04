@@ -120,9 +120,11 @@ web_server:
 
 logger:
 
-# API, OTA encryption & key's Læs mere her
+# API, OTA encryption & key's Læs mere her:
 #   https://esphome.io/components/ota/esphome/#encryption
 #   https://esphome.io/components/api/#configuration-variables
+# Using secrets.yaml Læs mere her:
+#   https://esphome.io/guides/security_best_practices/#using-secrets-yaml
 api:
   encryption:
     key: !secret api_key_omjk
