@@ -37,4 +37,25 @@ _autosave-*
 
 Bemærk: Hvis du allerede tidligere har comittet en .kicad_prl-fil eller en backup-mappe til GitHub, sletter .gitignore dem ikke automatisk fra repoet – den ignorerer kun fremtidige ændringer i dem.
 
-Har du allerede pushet midlertidige filer (som *.kicad_prl eller backups) til dit GitHub-repo, og vil du have kommandoen til at rydde dem op uden at slette dem lokalt?
+## Har du allerede pushet midlertidige filer (som *.kicad_prl eller backups) til dit GitHub-repo, og vil du have kommandoen til at rydde dem op uden at slette dem lokalt?
+
+Du fjerner allerede pushede midlertidige filer fra GitHub uden at slette dem på din egen PC ved at bruge git rm --cached, efter du har gemt din nye .gitignore-fil.
+Kør disse tre kommandoer i terminalen inde i din projektmappe:
+
+```bash
+### 1. Fjern alle sporet filer fra Git's indeks (beholder filerne lokalt på din PC)
+git rm -r --cached .
+
+# 2. Tilføj alle filer igen (nu respekterer Git din nye .gitignore)
+git add .
+
+# 3. Gem oprydningen og send den til GitHub
+git commit -m "Ryd op i midlertidige KiCad-filer via gitignore"
+git push
+```
+
+### Hvad sker der på din anden PC?
+
+Næste gang du kører git pull på din anden PC, vil Git automatisk fjerne de midlertidige filer (*.kicad_prl, backup-mapper osv.) fra mappen dér, så begge computere er helt synkroniserede og rene. Alle dine vigtige projektfiler og biblioteker forbliver urørte.
+
+Har du brug for hjælp til opsætning af automatiske produktionsfiler (Gerber/BOM) eller versionsstyring af diagrammer i Git?
