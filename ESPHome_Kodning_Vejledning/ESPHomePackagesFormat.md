@@ -102,7 +102,7 @@ web_server:
 * Én samlet adgangskode: Hvis du en dag vil skifte adgangskoden til web-serveren på alle dine ESPHome-enheder på én gang, skal du kun rette den ét sted (i secrets.yaml) og gen-flashe enhederne.
 * Ingen ændringer i hovedfilen: Din esp32-wiz850io.yaml skal ikke røres, da den allerede indlæser packages/web_server.yaml.
 
-## 3. Opdateret package-fil: packages/mcp23017_input.yaml
+## 3. Opdateret package-fil: packages/mcp23017_input_v1.yaml
 
 * Her er pakken klargjort til at modtage variabler udefra.
 * Jeg har også tilføjet id: på hver indgang, så ESPHome altid kan kende forskel på dem internt.
@@ -331,7 +331,7 @@ packages:
 
   # Første MCP23017 (16 indgange på adresse 0x20)
   mcp23017_1: !include
-    file: packages/mcp23017_input.yaml
+    file: packages/mcp23017_input_v1.yaml
     vars:
       mcp_id: "mcp23017_1"
       mcp_address: "0x20"
@@ -339,7 +339,7 @@ packages:
 
   # Anden MCP23017 (16 indgange på adresse 0x21)
   mcp23017_2: !include
-    file: packages/mcp23017_input.yaml
+    file: packages/mcp23017_input_v1.yaml
     vars:
       mcp_id: "mcp23017_2"
       mcp_address: "0x21"

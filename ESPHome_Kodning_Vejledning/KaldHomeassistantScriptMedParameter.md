@@ -6,7 +6,7 @@ Det kan du sagtens. Når indgangen går tilbage til HIGH (slipper LOW), udløses
 
 For at holde din package fleksibel på tværs af flere MCP23017-moduler, kan vi sende scriptets navn og de to parametre med fra hovedfilen via vars:. Hvis en indgang ikke har et script angivet, springer den bare handlingen over.
 
-### 1. Opdateret package-fil: packages/mcp23017_input.yaml
+### 1. Opdateret package-fil: packages/mcp23017_input_v3.yaml
 
 Her er filen opdateret med både on_press (tænder din gruppe) og on_release (kalder dit script med 2 parametre).
 
@@ -630,7 +630,7 @@ packages:
   web_server: !include packages/web_server.yaml
 
   mcp23017_1: !include
-    file: packages/mcp23017_input.yaml
+    file: packages/mcp23017_input_v3.yaml
     vars:
       mcp_id: "mcp23017_1"
       mcp_address: "0x20"

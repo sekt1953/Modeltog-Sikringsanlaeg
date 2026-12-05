@@ -6,7 +6,7 @@
 * For at holde koden genbrugelig på tværs af flere MCP23017-chips, kan vi bruge vars: til at give hver enkelt indgang sin egen Home Assistant gruppe-ID (f.eks. group.stue_lys).
 * Her er den opdaterede løsning, hvor der også er tilføjet et kort delayed_on-filter (20 ms), så fysiske trykknapper ikke sender dobbelt-signaler ved kontaktprel.
 
-### 1. Opdateret package-fil: packages/mcp23017_input.yaml
+### 1. Opdateret package-fil: packages/mcp23017_input_v2.yaml
 
 ```yaml
 substitutions:
@@ -403,7 +403,7 @@ packages:
   web_server: !include packages/web_server.yaml
 
   mcp23017_1: !include
-    file: packages/mcp23017_input.yaml
+    file: packages/mcp23017_input_v2.yaml
     vars:
       mcp_id: "mcp23017_1"
       mcp_address: "0x20"
