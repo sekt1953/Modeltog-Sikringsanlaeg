@@ -8,7 +8,9 @@ config
   │    ├─ packages
   │    │    ├─ wiz850io_ethernet.yaml
   │    │    ├─ web_server.yaml
-  │    │    ├─ mcp23017_input.yaml
+  │    │    ├─ mcp23017_input_v1.yaml
+  │    │    ├─ mcp23017_input_v2.yaml # Kalder HA-group entity
+  │    │    ├─ mcp23017_input_v3.yaml # Kalder HA-Script
   │    │    ├─ dsb_lyssignal_2lys.yaml
   │    │    ├─ dsb_dvaerg_2lys.yaml
   │    │    ├─ dsb_dvaerg_3lys.yaml
