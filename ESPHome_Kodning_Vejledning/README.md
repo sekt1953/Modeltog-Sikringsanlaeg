@@ -1,5 +1,35 @@
 # Vejledning i kodning med ESPHome
 
+## Filstrukturen for denne vejledning i Home Assistant & ESPHome med Packages
+
+```text
+config
+  ├─ esphome
+  │    ├─ packages
+  │    │    ├─ wiz850io_ethernet.yaml
+  │    │    ├─ web_server.yaml
+  │    │    ├─ mcp23017_input.yaml
+  │    │    ├─ dsb_lyssignal_2lys.yaml
+  │    │    ├─ dsb_dvaerg_2lys.yaml
+  │    │    ├─ dsb_dvaerg_3lys.yaml
+  │    │    └─ dsb_vingesignal_2arm.yaml
+  │    │
+  │    ├─ esp32-wiz850io.yaml
+  │    │
+  │    └─ secrets.yaml
+  ├─ tts
+  │    ├─ 
+  │    └─
+  ├─ www
+  │    ├─ 
+  │    └─
+  ├─ automations.yaml
+  ├─ configuration.yaml
+  ├─ scenes.yaml
+  ├─ scripts.yaml
+  └─ secrets.yaml
+```
+
 ## Ethernet interface (LAN 10/100Mb) med WIZ850io
 
 ### Her er en basic opsætning af ESP32-Wroom-32D & WIZ850io
