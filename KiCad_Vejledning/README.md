@@ -4,4 +4,4 @@
 
 ## [Project mappe ligger i et github repo, hvordan vil det så vare nemmest at hente det til en anden PC](./ProjectMappeLiggerPaGithubRepo.md)
 
-## [Færdig .gitignore-skabelon til KiCad 10.0]()
+## [Færdig .gitignore-skabelon til KiCad 10.0](./FardigGitignore-skabelonTilKiCad.md)
