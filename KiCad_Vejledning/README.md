@@ -2,10 +2,47 @@
 
 ## [Install KiCad on Ubuntu](./InstallOnUbuntu.md)
 
+* [install KiCad via the PPA](./InstallOnUbuntu.md#1008-stable-release-installation)
+
 ## [Hvordan kopierer jeg best symbol,footprint & 3D files fra kicad lib til project lib ?](./KopiSymbolFootprint3DFfiles.md)
+
+I KiCad 10.0 gør du bedst projektet 100 % selvforsynende ved at oprette lokale projektbiblioteker og gemme både symbol, footprint og 3D-model direkte i din projektmappe. Her er den mest pålidelige arbejdsgang:
+
+1. [Opret dine projektbiblioteker](./KopiSymbolFootprint3DFfiles.md#1-opret-dine-projektbiblioteker)
+2. [Kopiér 3D-modellen først](./KopiSymbolFootprint3DFfiles.md#2-kopiér-3d-modellen-først)
+3. [Kopiér footprint og link den lokale 3D-model](./KopiSymbolFootprint3DFfiles.md#3-kopiér-footprint-og-link-den-lokale-3d-model)
+4. [Kopiér symbol og link det lokale footprint](./KopiSymbolFootprint3DFfiles.md#4-kopiér-symbol-og-link-det-lokale-footprint)
+5. [Genvej til eksisterende projekter (Archive Project)](./KopiSymbolFootprint3DFfiles.md#5-genvej-til-eksisterende-projekter-archive-project)
 
 ## [Project mappe ligger i et github repo, hvordan vil det så vare nemmest at hente det til en anden PC](./ProjectMappeLiggerPaGithubRepo.md)
 
+Når dit projekt er sat op med ${KIPRJMOD} og lokale projektbiblioteker, er hele opsætningen allerede "portable". Den nemmeste måde at hente projektet til en anden PC er ved at bruge git clone og sørge for, at de to bibliotekstabeller (sym-lib-table og fp-lib-table) følger med i repoet.
+
+1. [Tjek at disse filer er med i dit GitHub repo](ProjectMappeLiggerPaGithubRepo.md#1-tjek-at-disse-filer-er-med-i-dit-github-repo)
+2. [Hent projektet på den anden PC](./ProjectMappeLiggerPaGithubRepo.md#2-hent-projektet-på-den-anden-pc)
+3. [Åbn og arbejd videre](./ProjectMappeLiggerPaGithubRepo.md#3-åbn-og-arbejd-videre)
+4. [Undgå disse faldgruber i Git med KiCad](./ProjectMappeLiggerPaGithubRepo.md#undgå-disse-faldgruber-i-git-med-kicad)
+
 ## [Færdig .gitignore-skabelon til KiCad 10.0](./FardigGitignore-skabelonTilKiCad.md)
 
+1. [.gitignore-skabelon](./FardigGitignore-skabelonTilKiCad.md#vil-du-have-en-færdig-gitignore-skabelon-tilpasset-kicad-100-så-du-undgår-rodede-commits-og-merge-konflikter-mellem-dine-computere)
+2. [Sådan tager du den i brug](./FardigGitignore-skabelonTilKiCad.md#sådan-tager-du-den-i-brug)
+3. [Har du allerede pushet midlertidige filer](./FardigGitignore-skabelonTilKiCad.md#hvad-sker-der-på-din-anden-pc)
+4. [Hvad sker der på din anden PC?](./FardigGitignore-skabelonTilKiCad.md#hvad-sker-der-på-din-anden-pc)
+
 ## [Forskellen på .kicad_sym vs .kicad_symdir](./ForskellenPaaKicad_symVsKicad_symdir.md)
+
+Unpacked libraries have the same structure as footprint libraries. A folder represents the library, and the files inside are the contents of the library.
+
+* KiCad Docs
+  * [Unpacked libraries](https://docs.kicad.org/10.0/en/eeschema/eeschema.html#unpacked_libraries)
+* Det nye .kicad_symdir-format
+  1. [Overblik over forskellene](./ForskellenPaaKicad_symVsKicad_symdir.md#overblik-over-forskellene)
+  2. [Hvornår skal du vælge hvad?](./ForskellenPaaKicad_symVsKicad_symdir.md#hvornår-skal-du-vælge-hvad)
+  3. [hvad skal .kcad_symdir filer ende med](./ForskellenPaaKicad_symVsKicad_symdir.md#i-pretty-mappen-skal-filer-ende-på-kicad_mod-hvad-skal-kcad_symdir-filer-ende-med)
+  4. [Konverter .kicad_sym til .kicad_symdir](./ForskellenPaaKicad_symVsKicad_symdir.md#2-konverter-et-bibliotek)
+  5. [Tilføj mappen i KiCad 10](./ForskellenPaaKicad_symVsKicad_symdir.md#trin-2-tilføj-mappen-i-kicad-10)
+* kicad-cli - For Linux bruger
+  1. [Tjek din version (og at værktøjet er klar):](./ForskellenPaaKicad_symVsKicad_symdir.md#1-tjek-din-version-og-at-værktøjet-er-klar)
+  2. [Konverter et bibliotek:](./ForskellenPaaKicad_symVsKicad_symdir.md#2-konverter-et-bibliotek)
+  3. [Hvor ligger dine nye biblioteker bedst på Linux?](./ForskellenPaaKicad_symVsKicad_symdir.md#hvor-ligger-dine-nye-biblioteker-bedst-på-linux)

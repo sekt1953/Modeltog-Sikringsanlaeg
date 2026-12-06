@@ -30,7 +30,7 @@ Hvis du vil have hjælp til at sætte det op, kan du fortælle mig:
 
 Så kan jeg guide dig gennem den bedste opsætning i KiCad 10.
 
-## I pretty mappen skal filer ende på .kicad_mod, hvad skla di hed i .kicad_symdir ?
+## I pretty mappen skal filer ende på .kicad_mod, hvad skal .kcad_symdir filer ende med
 
 Inde i en .kicad_symdir-mappe skal filerne ende på .kicad_sym – med én enkelt fil pr. symbol.
 

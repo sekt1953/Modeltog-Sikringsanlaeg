@@ -38,7 +38,7 @@ Før du kopierer noget, skal du have et sted at lægge det i dit projekt:
 4. Peg på det footprint, du lige har gemt i dit projektbibliotek (formatet bliver DitProjektLib:DitFootprint).
 5. Tryk **Ctrl + S** for at gemme symbolet.
 
-### Genvej til eksisterende projekter (Archive Project)
+### 5. Genvej til eksisterende projekter (Archive Project)
 
 Hvis du allerede har tegnet færdig og blot vil samle et helt projekt til deling eller backup:
 
