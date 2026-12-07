@@ -6,6 +6,10 @@
 config
   ├─ esphome
   │    ├─ packages
+  │    │    ├─ boards
+  │    │    │    ├─ esp32-wroom32d.yaml
+  │    │    │    ├─ xiao-s3.yaml
+  │    │    │    └─
   │    │    ├─ wiz850io_ethernet.yaml
   │    │    ├─ web_server.yaml
   │    │    ├─ mcp23017_input_v1.yaml
@@ -16,7 +20,7 @@ config
   │    │    ├─ dsb_dvaerg_3lys.yaml
   │    │    └─ dsb_vingesignal_2arm.yaml
   │    │
-  │    ├─ esp32-wiz850io.yaml
+  │    ├─ ju-esp32-wiz850io.yaml
   │    │
   │    └─ secrets.yaml
   ├─ tts
