@@ -7,7 +7,7 @@ config
   ├─ esphome
   │    ├─ packages
   │    │    ├─ boards
-  │    │    │    ├─ esp32-wroom32d.yaml
+  │    │    │    ├─ esp32-wroom32d-usbc.yaml
   │    │    │    ├─ xiao-s3.yaml
   │    │    │    └─
   │    │    ├─ wiz850io_ethernet.yaml
