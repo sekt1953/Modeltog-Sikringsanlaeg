@@ -147,6 +147,7 @@ ota:
   - platform: esphome
     encryption:
 
+# Sensor and Control
 # 1 stk. switch (udgang) på GPIO 2 (LED D2)
 switch:
   - platform: gpio
@@ -154,8 +155,33 @@ switch:
     name: "Switch 1"
     id: switch_1
     restore_mode: ALWAYS_OFF  # Sikrer at udgangen starter slukket (LOW) ved opstart
-    
+
+# Configuration
 button:
   - platform: restart
     name: "Genstart ESP32 WIZ850io"
+
+# Diagnostic, Ethernet & Temperatur
+
+text_sensor:
+  - platform: ethernet_info
+    ip_address:
+      name: "IP Address ${esphome_name}"
+      icon: "mdi:ip-network"
+    dns_address:
+      name: "DNS Address ${esphome_name}"
+      icon: "mdi:ip-network"
+    mac_address:
+      name: MAC Address ${esphome_name}
+      icon: "mdi:ip-network"
+
+sensor:
+  # Internal Temperature Sensor
+  - platform: internal_temperature
+    #id: wiz850_internal_temperature
+    name: ${esphome_name} "Internal Temperature"
+    update_interval: 30s
+    icon: "mdi:coolant-temperature"
+    disabled_by_default: false
+
 ```
