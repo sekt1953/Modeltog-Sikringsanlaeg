@@ -15,6 +15,15 @@
 * Hvis du sletter eth_cs fra hovedfilen, falder den tilbage på GPIO16.
 * Du kan altså trygt lade substitutions blive stående i packages/wiz850io_ethernet.yaml som en sikkerhedsnet-standard, og samtidig have dem stående i din hovedfil for overblikkets skyld.
 
+### Rækkefølgen for hvem der vinder (fra lavest til højest prioritet)
+
+ESPHome fletter dine pakker sammen oppefra og ned i den rækkefølge, de er listet under packages:, og erstatter eksisterende værdier med den nyeste:
+
+1. Pakke 1 (øverst under packages:) – lavest prioritet (fungerer som standardværdi).
+2. Pakke 2 (nederst under packages:) – overskriver Pakke 1, hvis de bruger samme variabelnavn.
+3. Hovedfilens substitutions: – overskriver alle pakkerne.
+4. vars: direkte i !include – hvis du bruger !include { file: ..., vars: { ... } }, vinder den lokalt i den pågældende fil over alt andet.
+
 ## 1. Package-filen: packages/wiz850io_ethernet.yaml
 
 * Denne fil indeholder standardværdier (substitutions) for dine pins samt selve ethernet-konfigurationen. 

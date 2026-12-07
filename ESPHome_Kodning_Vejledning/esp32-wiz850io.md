@@ -95,13 +95,14 @@ substitutions:
 
 # Kablet Ethernet via WIZ850io (W5500) - Wi-Fi er automatisk slukket
 # GPIO 0, 2, 5, 12 og 15 er helt uberørte
-  eth_type: W5500
   eth_clk: GPIO18
   eth_mosi: GPIO23
   eth_miso: GPIO19
   eth_cs: GPIO16
   eth_interrupt: GPIO4
   eth_reset: GPIO25
+# web_server:
+  web_port: "80"
 
 esphome:
   name: ${esphome_name}
@@ -113,7 +114,7 @@ esp32:
     type: esp-idf
 
 ethernet:
-  type: ${eth_type}
+  type: W5500
   clk_pin: ${eth_clk}
   mosi_pin: ${eth_mosi}
   miso_pin: ${eth_miso}
@@ -129,7 +130,7 @@ i2c:
     frequency: ${i2c_frequency}
 
 web_server:
-  port: 80
+  port: ${web_port}
   version: 3
   include_internal: true
   auth:
