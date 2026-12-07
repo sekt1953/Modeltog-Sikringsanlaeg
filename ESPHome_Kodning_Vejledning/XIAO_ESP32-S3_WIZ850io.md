@@ -40,7 +40,7 @@ substitutions:
   i2c_id: "bus_a"
   i2c_frequency: "400kHz"
 
-# Kablet Ethernet via WIZ850io (W5500) - Wi-Fi er automatisk slukket
+# Kablet Ethernet med WIZ850io (W5500) - Wi-Fi er automatisk slukket
   eth_clk: GPIO7
   eth_mosi: GPIO9
   eth_miso: GPIO9
