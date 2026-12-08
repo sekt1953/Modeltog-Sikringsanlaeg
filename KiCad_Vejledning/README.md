@@ -4,6 +4,14 @@
 
 * [install KiCad via the PPA](./InstallOnUbuntu.md#1008-stable-release-installation)
 
+## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
+
+1. Opret .kicad_symdir-biblioteket i projektet
+2. Kopiér 3D-modellen til projektet
+3. Kopiér footprint og link den lokale 3D-model
+4. Kopiér symbol ind i .kicad_symdir og link footprintet
+5. Hvis du vil konvertere dine egne globale standardbiblioteker til .kicad_symdir
+
 ## [Hvordan kopierer jeg best symbol,footprint & 3D files fra kicad lib til project lib ?](./KopiSymbolFootprint3DFfiles.md)
 
 I KiCad 10.0 gør du bedst projektet 100 % selvforsynende ved at oprette lokale projektbiblioteker og gemme både symbol, footprint og 3D-model direkte i din projektmappe. Her er den mest pålidelige arbejdsgang:
