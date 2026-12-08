@@ -1,6 +1,7 @@
 # Programering ESP32-S3-WROOM-1U N16R8
 
-![ESP32-S3-WROOM-1U](./Images/Skærmbillede%20fra%202026-12-08%2023-01-49.png)
+* ![ESP32-S3-WROOM-1U](./Images/Skærmbillede%20fra%202026-12-08%2023-01-49.png)
+* [Datasheet Version 1.8](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
 
 Ja, du kan godt programmere et ESP32-S3-modul med en FTDI USB-til-UART-adapter via UART (U0TXD / U0RXD).
 
