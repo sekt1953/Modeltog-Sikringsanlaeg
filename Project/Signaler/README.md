@@ -2,12 +2,13 @@
 
 ## Kilder
 
-Her lige et link til Modeljernbaneklubben H0 i Albertslund, https://www.mjk-h0.dk/, der har sikringsanlæg og sportavler også, og næsten 100% korrekte.
-
-* Under Download ses også betjeningsvejledningerne. Og lidt mere inspiration:
+* Her lige et link til Modeljernbaneklubben H0 i Albertslund, https://www.mjk-h0.dk/, der har sikringsanlæg og sportavler også, og næsten 100% korrekte.
+  * Under Download ses også betjeningsvejledningerne. Og lidt mere inspiration:
 [Åbent hus hos Modeljernbaneklubben H0 i Albertslund](https://www.youtube.com/watch?v=Jih5Z4pfphw)
-* Signalposten forum: [Åbent hus i MJK H0 Albertslund nu på lørdag](https://www.signalposten.dk/forum/index.php?mode=thread&id=9688)
-* Signal-leksikon: [Oversigt over danske signal- og sikringstekniske begreber](https://www.lundsten.dk/dk_signaling/sign_lex/)
+  * Signalposten forum: [Åbent hus i MJK H0 Albertslund nu på lørdag](https://www.signalposten.dk/forum/index.php?mode=thread&id=9688)
+  * Signal-leksikon: [Oversigt over danske signal- og sikringstekniske begreber](https://www.lundsten.dk/dk_signaling/sign_lex/)
+* [DSB Signalreglement af 1944](https://jernbanearkivalier.dk/dsb-signalreglementer/DSB-Signalreglement-af-1944-original.pdf)
+
 
 ## [Signaler på OMJK's anlæg](./Signaler_OMJK.md)
 
