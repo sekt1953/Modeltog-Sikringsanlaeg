@@ -6,11 +6,11 @@
 
 ## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
 
-1. Opret .kicad_symdir-biblioteket i projektet
-2. Kopiér 3D-modellen til projektet
-3. Kopiér footprint og link den lokale 3D-model
-4. Kopiér symbol ind i .kicad_symdir og link footprintet
-5. Hvis du vil konvertere dine egne globale standardbiblioteker til .kicad_symdir
+1. [Opret .kicad_symdir-biblioteket i projektet](./KopiSymbolFootprint3DFfilesSynDir.md#1-opret-kicad_symdir-biblioteket-i-projektet)
+2. [Kopiér 3D-modellen til projektet](./KopiSymbolFootprint3DFfilesSynDir.md#2-kopiér-3d-modellen-til-projektet)
+3. [Kopiér footprint og link den lokale 3D-model](./KopiSymbolFootprint3DFfilesSynDir.md#3-kopiér-footprint-og-link-den-lokale-3d-model)
+4. [Kopiér symbol ind i .kicad_symdir og link footprintet](./KopiSymbolFootprint3DFfilesSynDir.md#4-kopiér-symbol-ind-i-kicad_symdir-og-link-footprintet)
+5. [Hvis du vil konvertere dine egne globale standardbiblioteker til .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md#hvis-du-vil-konvertere-dine-egne-globale-standardbiblioteker-til-kicad_symdir)
 
 ## [Hvordan kopierer jeg best symbol,footprint & 3D files fra kicad lib til project lib ?](./KopiSymbolFootprint3DFfiles.md)
 
