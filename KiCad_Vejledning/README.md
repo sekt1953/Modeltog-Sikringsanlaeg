@@ -54,3 +54,7 @@ Unpacked libraries have the same structure as footprint libraries. A folder repr
   1. [Tjek din version (og at værktøjet er klar):](./ForskellenPaaKicad_symVsKicad_symdir.md#1-tjek-din-version-og-at-værktøjet-er-klar)
   2. [Konverter et bibliotek:](./ForskellenPaaKicad_symVsKicad_symdir.md#2-konverter-et-bibliotek)
   3. [Hvor ligger dine nye biblioteker bedst på Linux?](./ForskellenPaaKicad_symVsKicad_symdir.md#hvor-ligger-dine-nye-biblioteker-bedst-på-linux)
+
+## Design Rule Files
+
+* [Design Rule Files](./Design%20Rule%20Files.md)
