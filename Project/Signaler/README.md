@@ -17,7 +17,34 @@
   * [Perronudkørselssignaler, dværgsignaler og venstresporsignaler](./Signaler_OMJK.md#perronudkørselssignaler-dværgsignaler-og-venstresporsignaler)
   * [Venstresporsignaler VI, VU, VM, VM/DS](./Signaler_OMJK.md#venstresporsignaler-vi-vu-vm-vmds)
 
-### 10Polet sokkel forbindelser for gamle signaler
+### Pdf filer med alle signaler i Hjulby og deres sokkel forbindelser
+
+1. [!0 Polet sokkel](./pdf/Skannet%20dokument_01.pdf)
+2. [Forbindelser i loddeliste](./pdf/Skannet%20dokument_02.pdf)
+3. [Cat5 kabel til PU-Signaler](./pdf/Skannet%20dokument_03.pdf)
+4. [Signaler tilslutning til sokkel](./pdf/Skannet%20dokument_04.pdf)
+5. [Gammel / Ny](./pdf/Skannet%20dokument_05.pdf)
+6. [Hjulby Signal A type I2](./pdf/Skannet%20dokument_06.pdf)
+7. [Hjulby Signal G type I1](./pdf/Skannet%20dokument_07.pdf)
+8. [Fremskudt 2 lamper](./pdf/Skannet%20dokument_08.pdf)
+9. [Fremskudt 3 lamper ](./pdf/Skannet%20dokument_09.pdf)
+10. [Hjulby Signa C type I1l](./pdf/Skannet%20dokument_10.pdf)
+11. [PU 6 lamper](./pdf/Skannet%20dokument_11.pdf)
+12. [Hjulby Signal B type L](./pdf/Skannet%20dokument_12.pdf)
+13. [Hjulby Signal D type L](./pdf/Skannet%20dokument_13.pdf)
+14. [Hjulby Signal E1 type H2](./pdf/Skannet%20dokument_14.pdf)
+15. [Hjulby Signal E3 type H2](./pdf/Skannet%20dokument_15.pdf)
+16. [Hjulby Signal F2 type H2](./pdf/Skannet%20dokument_16.pdf)
+17. [Hjulby Signal F3 type ](./pdf/Skannet%20dokument_17.pdf)
+18. [Hjulby Signal H type L](./pdf/Skannet%20dokument_18.pdf)
+19. [Hjulby Signal J type I2](./pdf/Skannet%20dokument_19.pdf)
+20. [Hjulby Signal K type L](./pdf/Skannet%20dokument_20.pdf)
+21. [Hjulby Signal type I1 / I2](./pdf/Skannet%20dokument_21.pdf)
+22. []()
+23. [Hjulby Signal type Dværg 4 Lamper](./pdf/Skannet%20dokument_23.pdf)
+24. [Hjulby Signal type ](./pdf/Skannet%20dokument_24.pdf)
+25. []()
+26. [Hjulby Station](./pdf/Skannet%20dokument_26.pdf)
 
 ## Tegninger af signaler
 
