@@ -48,6 +48,8 @@
 
 ## Tegninger af signaler
 
+* [DSB Signaltegninger](./signaltegninger/DSB_Signaltegninger.md)
+
 ## KiCad Filer for signal interface PCB
 
 ### ESPHome Kode for signaler
