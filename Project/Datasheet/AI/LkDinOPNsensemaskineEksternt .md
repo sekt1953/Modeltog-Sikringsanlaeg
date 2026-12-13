@@ -451,3 +451,271 @@ Vigtige tjekpunkter til dette dobbelt-setup
 * Installationstype. Kaldet /api/services/hassio/host_shutdown virker, hvis din PC kører Home Assistant OS (HAOS) eller Home Assistant Supervised. Kører du Home Assistant i Docker (Container) på f.eks. Ubuntu eller Proxmox, skal host-maskinen lukkes på en anden måde.
 * UPS og BIOS. Husk at sætte både Home Assistant-PC'en, OPNsense, din ESP32-S3 og en eventuel switch mellem dem på din lille UPS, samt aktivere Restore on AC/Power Loss = Always On i BIOS på begge computere.
 
+## jeg vil gerne have et relæ som slukket for 220v når alt er lukket ned
+
+Et relæ, der afbryder 230V-strømmen fra UPS'en efter nedlukning, løser problemet med, at PC'erne skal opleve et fuldt strømsvigt for at kunne tænde automatisk næste gang. Den sikreste løsning er at bruge et 3.3V-kompatibelt relæmodul (med optokobler) tilsluttet GPIO32 (CFG) eller GPIO14 på din WT32-ETH01, og sætte relæet til at afbryde strømmen ca. 60-90 sekunder efter nedlukningskommandoen.
+
+Sikkerhedsbemærkning: Da dette involverer 230V netspænding, skal relæet monteres i en godkendt, berøringssikker kapsling/dåse, og installationen på 230V-siden bør udføres efter gældende sikkerhedsregler.
+
+### 1. Hvilket relæ skal du vælge?
+
+WT32-ETH01 arbejder med 3.3V logik på sine GPIO-ben. Mange billige 5V-relæmoduler slår ikke ordentligt til eller fra med 3.3V.
+
+* Vælg et 3.3V relæmodul med optokobler (eller et 5V-modul med "High/Low level trigger" jumper sat til Low, som forsynes med 5V på VCC, men trigges med 3.3V).
+* Kontaktsæt (NC vs. NO): Du kan enten bruge NO (Normally Open), hvor relæet holdes trukket, mens lokalet er tændt (koster lidt strøm, men slukker automatisk hvis ESP32'en selv mister strømmen til sidst), eller NC (Normally Closed), hvor relæet kun trækker i et par sekunder for at afbryde strømmen.
+  * Anbefaling: Brug NO (Normally Open) til PC'erne, eller lad relæet afbryde en kontaktor/strømskinne. Når WT32-ETH01 til sidst selv slukker (eller hvis du lader relæet slukke for selve UPS-udgangen til PC'erne), falder relæet tilbage og afbryder 230V helt.
+
+### 2. Forbindelse til WT32-ETH01
+
+På WT32-ETH01 er de fleste ben optaget af Ethernet. De to bedste ledige ben til et relæ er GPIO14 (mærket IO14) eller GPIO32 (mærket CFG).
+
+|Relæmodul Pin|WT32-ETH01 Pin|Funktion|
+|:---|:---|:---|
+|VCC|5V (eller 3V3)|Strøm til relæspolen (afhænger af relætypen)|
+|GND|GND|Fælles jord|
+|IN (Signal)|GPIO14 (IO14)|Styresignal fra ESP32|
+
+***(Bemærk: Undgå GPIO12 (IO12) til relæet, da et aktivt signal på GPIO12 under opstart kan forhindre ESP32'en i at boote).***
+
+### 3. Opdateret ESPHome YAML med relæ-sekvens
+
+I koden herunder tænder relæet automatisk (restore_mode: ALWAYS_ON), så snart WT32-ETH01 får strøm, når I tænder for lokalet. Når hovedstrømmen slukkes, lukkes Home Assistant og OPNsense ned først, og efter 90 sekunder slår relæet 230V-strømmen til PC'erne fra.
+
+```yaml
+# Relæ til at afbryde 230V efter nedlukning
+switch:
+  - platform: gpio
+    pin: GPIO14
+    id: pc_power_relay
+    name: "230V Strøm til PC'er"
+    # Tænd automatisk for relæet, når lokalet får strøm igen
+    restore_mode: ALWAYS_ON
+
+# Overvågning af lokalets 230V strøm via 5V lader på IO4
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO4
+      mode: INPUT_PULLDOWN
+    name: "Hovedstrøm i lokale"
+    device_class: power
+    filters:
+      - delayed_off: 5s
+    on_release:
+      then:
+        # 1. Luk Home Assistant PC ned
+        - logger.log: "Hovedstrøm slukket! Lukker Home Assistant ned..."
+        - http_request.post:
+            url: "http://<HOME_ASSISTANT_IP>:8123/api/services/hassio/host_shutdown"
+            headers:
+              Authorization: "Bearer <DIT_HA_LONG_LIVED_TOKEN>"
+              Content-Type: "application/json"
+            json: {}
+
+        - delay: 3s
+
+        # 2. Luk OPNsense ned
+        - logger.log: "Lukker OPNsense ned..."
+        - http_request.post:
+            url: "https://<OPNSENSE_IP>/api/core/system/halt"
+            headers:
+              Authorization: "Basic <DIN_OPNSENSE_BASE64_STRENG>"
+              Content-Type: "application/json"
+
+        # 3. Vent 90 sekunder så begge PC'er er 100% slukket
+        - logger.log: "Venter 90 sekunder på fuld nedlukning..."
+        - delay: 90s
+
+        # 4. Afbryd 230V via relæet
+        - logger.log: "Afbryder 230V strøm til PC'er!"
+        - switch.turn_off: pc_power_relay
+```
+
+### Hvad sker der, når I kommer tilbage og tænder lokalet?
+
+1. I tænder for hovedafbryderen i lokalet.
+2. UPS'en får strøm igen, og WT32-ETH01 starter op (eller vågner).
+3. Fordi relæet har restore_mode: ALWAYS_ON, trækker WT32-ETH01 relæet med det samme, så der kommer 230V ud til både Home Assistant-PC'en og OPNsense.
+4. Begge PC'er oplever nu, at strømmen vender tilbage (pga. BIOS-indstillingen Restore on AC/Power Loss = Always On), og starter helt automatisk op.
+
+***(Tip: Hvis WT32-ETH01 også sidder på den lille UPS og ikke nåede at løbe tør for batteri, mens lokalet var slukket, skal du tilføje en on_press: på din GPIO4-sensor, som kører - switch.turn_on: pc_power_relay, så relæet også tænder igen, hvis WT32-ETH01 aldrig var slukket).***
+
+## Relæet skal tænde når vores binary sensor ser spænding
+
+Ved at styre relæet direkte ud fra din binary_sensor (med både on_press og on_release) sikrer du, at relæet altid følger spændingen i lokalet – uanset om din WT32-ETH01 har været helt slukket eller har holdt sig vågen på UPS'en.
+
+Her er den tilpassede YAML-kode, hvor relæet tænder øjeblikkeligt, så snart sensoren på GPIO4 registrerer spænding (on_press), og afbryder 90 sekunder efter, at spændingen forsvinder (on_release):
+
+```yaml
+# Relæ til at styre 230V strøm til PC'er
+switch:
+  - platform: gpio
+    pin: GPIO14
+    id: pc_power_relay
+    name: "230V Strøm til PC'er"
+    # Starter som slukket (OFF) ved boot, indtil sensoren på GPIO4 bekræfter spænding
+    restore_mode: ALWAYS_OFF
+
+# Overvågning af 230V strøm via 5V lader + spændingsdeler på IO4
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO4
+      mode: INPUT_PULLDOWN
+    name: "Hovedstrøm i lokale"
+    device_class: power
+    filters:
+      # Kort filter ved tænding (1s) og slukning (5s) for at undgå elektrisk støj
+      - delayed_on: 1s
+      - delayed_off: 5s
+
+    # TÆND: Når sensoren ser spænding, trækkes relæet med det samme
+    on_press:
+      then:
+        - logger.log: "Spænding registreret i lokale! Tænder relæ til PC'er..."
+        - switch.turn_on: pc_power_relay
+
+    # SLUK: Når spændingen forsvinder, lukkes alt ned i rækkefølge
+    on_release:
+      then:
+        # 1. Luk Home Assistant PC ned
+        - logger.log: "Hovedstrøm slukket! Lukker Home Assistant ned..."
+        - http_request.post:
+            url: "http://<HOME_ASSISTANT_IP>:8123/api/services/hassio/host_shutdown"
+            headers:
+              Authorization: "Bearer <DIT_HA_LONG_LIVED_TOKEN>"
+              Content-Type: "application/json"
+            json: {}
+
+        - delay: 3s
+
+        # 2. Luk OPNsense ned
+        - logger.log: "Lukker OPNsense ned..."
+        - http_request.post:
+            url: "https://<OPNSENSE_IP>/api/core/system/halt"
+            headers:
+              Authorization: "Basic <DIN_OPNSENSE_BASE64_STRENG>"
+              Content-Type: "application/json"
+
+        # 3. Vent 90 sekunder på fuld nedlukning af begge PC'er
+        - logger.log: "Venter 90 sekunder før 230V afbrydes..."
+        - delay: 90s
+
+        # 4. Sluk relæet så 230V fra UPS'en afbrydes
+        - logger.log: "Afbryder 230V strøm til PC'er!"
+        - switch.turn_off: pc_power_relay
+```
+
+### Sådan opfører systemet sig nu i alle scenarier:
+
+* Ved opstart (koldstart): Relæet starter slukket (ALWAYS_OFF), så PC'erne ikke får strøm, før sensoren på GPIO4 har været stabil i 1 sekund (delayed_on: 1s). Derefter udløses on_press, og relæet tænder.
+* Hvis strømmen kommer hurtigt tilbage (mens UPS'en stadig kører): Hvis I slukker lokalet, men ombestemmer jer efter 20 sekunder og tænder igen, vil on_press sørge for, at relæet forbliver tændt (eller tænder igen). (Bemærk: Hvis du vil være sikker på, at en igangværende 90-sekunders nedtælling afbrydes helt, hvis strømmen kommer tilbage midt i forløbet, kan det også nemt tilføjes med et script-blok).
+
+Vil du have mig til at lægge nedlukningssekvensen i en ESPHome script-blok, så en igangværende nedtælling automatisk afbrydes, hvis strømmen kommer tilbage inden de 90 sekunder er gået?
+
+## ja tak
+
+Ved at flytte nedlukningssekvensen over i en script-blok med mode: restart (eller ved at stoppe scriptet med script.stop), kan vi afbryde nedtællingen øjeblikkeligt, hvis spændingen vender tilbage.
+
+Her er den komplette og samlede ESPHome YAML-konfiguration til din WT32-ETH01, hvor alle delene (Ethernet, sensor, relæ og afbrydeligt nedlukningsscript) er samlet ét sted:
+
+```yaml
+esphome:
+  name: wt32-shutdown-controller
+  friendly_name: Lokalets Strømvagt
+
+esp32:
+  board: wt32-eth01
+  framework:
+    type: arduino
+
+logger:
+
+# Indbygget Ethernet på WT32-ETH01 (LAN8720)
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+http_request:
+  verify_ssl: false
+  timeout: 5s
+
+# Relæ til at styre 230V strøm til PC'er
+switch:
+  - platform: gpio
+    pin: GPIO14
+    id: pc_power_relay
+    name: "230V Strøm til PC'er"
+    restore_mode: ALWAYS_OFF
+
+# Script der håndterer nedlukningen, så den kan afbrydes undervejs
+script:
+  - id: shutdown_sequence
+    mode: single
+    then:
+      # 1. Luk Home Assistant PC ned
+      - logger.log: "Hovedstrøm slukket! Lukker Home Assistant ned..."
+      - http_request.post:
+          url: "http://<HOME_ASSISTANT_IP>:8123/api/services/hassio/host_shutdown"
+          headers:
+            Authorization: "Bearer <DIT_HA_LONG_LIVED_TOKEN>"
+            Content-Type: "application/json"
+          json: {}
+
+      - delay: 3s
+
+      # 2. Luk OPNsense ned
+      - logger.log: "Lukker OPNsense ned..."
+      - http_request.post:
+          url: "https://<OPNSENSE_IP>/api/core/system/halt"
+          headers:
+            Authorization: "Basic <DIN_OPNSENSE_BASE64_STRENG>"
+            Content-Type: "application/json"
+
+      # 3. Vent 90 sekunder på fuld nedlukning af begge PC'er
+      - logger.log: "Venter 90 sekunder før 230V afbrydes..."
+      - delay: 90s
+
+      # 4. Sluk relæet så 230V fra UPS'en afbrydes
+      - logger.log: "Afbryder 230V strøm til PC'er!"
+      - switch.turn_off: pc_power_relay
+
+# Overvågning af 230V strøm via 5V lader + spændingsdeler på IO4
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO4
+      mode: INPUT_PULLDOWN
+    name: "Hovedstrøm i lokale"
+    device_class: power
+    filters:
+      - delayed_on: 1s
+      - delayed_off: 5s
+
+    # TÆND: Afbryd evt. igangværende nedlukning og tænd relæet
+    on_press:
+      then:
+        - script.stop: shutdown_sequence
+        - logger.log: "Spænding registreret! Nedlukning afbrudt (hvis aktiv) og relæ tændt."
+        - switch.turn_on: pc_power_relay
+
+    # SLUK: Start nedlukningsscriptet
+    on_release:
+      then:
+        - script.execute: shutdown_sequence
+```
+
+### En vigtig ekstra sikkerhed ved "fortrydelse"
+
+Hvis I slukker lokalet, venter 15 sekunder (så Home Assistant og OPNsense er begyndt at lukke ned), og derefter tænder strømmen igen inden de 90 sekunder er gået, vil script.stop forhindre relæet i at slukke.
+
+* Konsekvens: PC'erne vil stadig slukke færdigt pga. API-kaldet, men fordi relæet aldrig tog strømmen fra dem, starter de ikke automatisk op igen.
+* Løsning (hvis I vil gardere jer mod det): Hvis I blot venter 2 minutter, før I tænder igen (så relæet har nået at slukke og tænde), genstarter begge PC'er helt af sig selv. Alternativt kan I altid slukke og tænde relæet manuelt via ESPHomes webgrænseflade (hvis I aktiverer web_server: i koden).
+
+Hvis du vil have tilføjet en lokal webgrænseflade på WT32-ETH01 (så du kan styre relæet manuelt via en browser, hvis Home Assistant er slukket), eller har brug for hjælp til OPNsense API-rettighederne, så sig til!
