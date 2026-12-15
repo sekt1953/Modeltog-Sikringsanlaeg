@@ -405,6 +405,18 @@ For at ESP32'en må tale med Home Assistants API, skal den bruge en adgangsnøgl
 3. Rul helt ned til Langvarige adgangstokens (Long-Lived Access Tokens) og klik på Opret token.
 4. Giv det et navn (f.eks. ESP32 Shutdown) og kopiér den lange token-streng med det samme (den vises kun én gang).
 
+1a. Linux, macOS og nyere Windows (CMD / Terminal)
+
+Kør følgende kommando i din terminal (udskift <HOME_ASSISTANT_IP> og <DIT_TOKEN>):
+
+```bash
+curl -X POST \
+  -H "Authorization: Bearer <DIT_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{}' \
+  http://<HOME_ASSISTANT_IP>:8123/api/services/hassio/host_shutdown
+```
+
 ### Trin 2: Opdater din ESPHome yaml-kode
 
 I din ESPHome-konfiguration udvider vi on_release-handlingen på din strømsensor (GPIO4), så den sender et HTTP-kald til Home Assistant før den lukker OPNsense ned (vigtigt, hvis Home Assistant og ESP32 kommunikerer gennem en switch eller router, som OPNsense styrer).
