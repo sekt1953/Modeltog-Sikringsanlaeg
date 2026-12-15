@@ -43,7 +43,24 @@ curl -X POST \
   http://<HOME_ASSISTANT_IP>:8123/api/services/hassio/host_shutdown
 ```
 
-## Komplet kode (olimex-shutdown-controller.yaml)
+## 1. Tilføj dine nøgler i secrets.yaml
+
+Åbn din secrets.yaml (klik på Secrets øverst til højre i ESPHome Dashboard) og indsæt dine hemmelige nøgler og IP-adresser:
+
+```yaml
+# ESPHome API- og OTA-krypteringsnøgle
+olimex_api_key: "INDSÆT_32_BYTE_BASE64_NØGLE"
+
+# Home Assistant oplysninger
+ha_ip_address: "192.168.1.10"
+ha_shutdown_token: "INDSÆT_DIT_HA_LONG_LIVED_TOKEN"
+
+# OPNsense oplysninger
+opnsense_ip_address: "192.168.1.1"
+opnsense_api_base64: "INDSÆT_DIN_OPNSENSE_BASE64_STRENG"
+```
+
+## 2. Komplet kode (olimex-shutdown-controller.yaml)
 
 Her henter substitutions:-blokken automatisk alle værdierne fra secrets.yaml via !secret.
 Derudover er der tilføjet to knapper nederst i koden:
