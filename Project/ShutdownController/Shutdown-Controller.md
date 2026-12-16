@@ -12,11 +12,33 @@
 2. Kald API'et for at lukke ned:
    * Kør følgende curl-kommando fra en anden maskine på netværket:
 
+#### Test 1
+
 ```bash
 curl -X POST -d "" -k -u "DIN_API_KEY:DIN_API_SECRET" https://<OPNSENSE_IP>/api/core/system/halt
 ```
 
-(Udskift DIN_API_KEY, DIN_API_SECRET og <OPNSENSE_IP> med dine egne oplysninger).
+### FreeBSD ACPI-bug på visse bundkort
+
+* På nogle ældre pc'er eller mini-pc'er (f.eks. visse Intel- eller Jetway-boards) fejler FreeBSD's standard ACPI-nedlukning og udløser i stedet en hardware-reset.
+* Løsning i OPNsense: Prøv at deaktivere ACPI-nedlukning for at se, om det ændrer adfærden:
+  1. Gå til System -> Settings -> Tunables.
+  2. Klik Add (+) og opret en ny regel:
+     * Tunable: hw.acpi.disable_on_reboot
+     * Value: 1
+  3. Gem og tryk Apply.
+  4. Hvis det ikke virker, kan du også teste tunablen hw.efi.poweroff
+     * Tunable: hw.efi.poweroff
+     * Value: 0
+  5. Gem og tryk Apply.
+
+#### Test 2  (Dette virker med vores OPNsense PC)
+
+```bash
+curl -X POST -d '{}' -H "Content-Type: application/json" -k -u DIN_API_KEY:DIN_API_SECRET http://<OPNSENSE_IP>/api/core/firmware/poweroff
+```
+
+***(Udskift DIN_API_KEY, DIN_API_SECRET og <OPNSENSE_IP> med dine egne oplysninger).***
 
 ### Opret et Long-Lived Access Token i Home Assistant
 
@@ -142,6 +164,14 @@ script:
       - logger.log: "Lukker OPNsense ned..."
       - http_request.post:
           url: "https://${opnsense_ip}/api/core/system/halt"
+          headers:
+            Authorization: "Basic ${opnsense_auth}"
+            Content-Type: "application/json"
+
+      # 2a. Luk OPNsense ned bagefter (version2)
+      - logger.log: "Lukker OPNsense ned..."
+      - http_request.post:
+          url: http://<OPNSENSE_IP>/api/core/firmware/poweroff
           headers:
             Authorization: "Basic ${opnsense_auth}"
             Content-Type: "application/json"
