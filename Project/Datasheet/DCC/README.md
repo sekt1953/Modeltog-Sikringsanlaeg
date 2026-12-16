@@ -1,5 +1,10 @@
 # DCC
 
+## Lenz
+
+* [Lenz Digital Plus-anlæg med flere boostere](./LenzDigitalPlus-anlægMedFlereBoostere.md)
+* [Tilbage melding som kan bruges med ESPHome og Home Assistant](./TilbageMeldingSomKanBrugesMedESPHomeOgHomeAssistant.md)
+
 ## OpenDCC
 
 * [OpenDCC](https://www.opendcc.de/index_e.html)
