@@ -4,6 +4,7 @@
 
 * [Lenz Digital Plus-anlæg med flere boostere](./LenzDigitalPlus-anlægMedFlereBoostere.md)
 * [Tilbage melding som kan bruges med ESPHome og Home Assistant](./TilbageMeldingSomKanBrugesMedESPHomeOgHomeAssistant.md)
+* [Delay_on Problem ved sporbesat](./Delay_on-Problem.md)
 
 ## OpenDCC
 
