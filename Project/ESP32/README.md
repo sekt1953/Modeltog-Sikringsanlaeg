@@ -1,4 +1,4 @@
-# Programering ESP32 Weoom-1U R8N16
+# Programering ESP32 Wroom-1U R8N16
 
 * Vejledning
   * [Programering ESP32-S3-WROOM-1U N16R8](./Programering_ESP32-S3-WROOM-1U.md)
