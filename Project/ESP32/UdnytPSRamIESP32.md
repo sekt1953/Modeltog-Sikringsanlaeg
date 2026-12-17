@@ -20,9 +20,10 @@ psram:
 
 Du kan læse om de præcise indstillinger i ESPHome PSRAM-dokumentationen.
 
-2. De bedste anvendelser i ESPHome
+### 2. De bedste anvendelser i ESPHome
 
 Når PSRAM er aktivt, kan du køre funktioner, som ellers ville få din ESP32 til at crashe eller genstarte på grund af hukommelsesmangel (Out of Memory):
+
 * Grafiske skærme (LVGL). Hvis du bygger et vægpanel med farveskærm og touch, bruger ESPHome LVGL PSRAM til skærmbuffere, billeder og fonte. Det giver flydende animationer og forhindrer flimmer.
 * Kamera-streaming. En esp32_camera bruger PSRAM til at lagre billedframes i høj opløsning. Uden PSRAM er du tvunget ned i meget lav opløsning og billedhastighed.
 * Voice Assistant og lyd. Kører du en lokal stemmeassistent (f.eks. med micro_wake_word og voice_assistant) eller afspiller lydfiler, bruges PSRAM til lydbuffere og talebehandling, så Wi-Fi-forbindelsen forbliver stabil.
@@ -80,7 +81,7 @@ Da din PSRAM kører i Octal-tilstand, beslaglægger den internt GPIO 35, 36 og 3
 
 ## jeg vil ikke komme til at bruge wifi men lan via wiz850io
 
-Når du dropper Wi-Fi og kører rent LAN via et WIZ850io-modul (som er baseret på W5500-chippen), frigør du ikke bare den eksterne antenneport – du sparer også en stor mængde intern SRAM og CPU-kraft, fordi hele Wi-Fi-radioen og dens drivere slet ikke kompileres med i firmwaren.
+Når du dropper Wi-Fi og kører rent LAN via et [WIZ850io-modul](https://wiznet.io/products/ethernet-modules/wiz850io) (som er baseret på W5500-chippen), frigør du ikke bare den eksterne antenneport – du sparer også en stor mængde intern SRAM og CPU-kraft, fordi hele Wi-Fi-radioen og dens drivere slet ikke kompileres med i firmwaren.
 
 Samtidig har ESPHome fået dedikeret understøttelse til at lade dine 8 MB PSRAM booste netværksydelsen på dit kablede LAN.
 
