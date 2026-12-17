@@ -69,7 +69,9 @@ Både Lenz LB101 og den hjemmebyggede diode/optokobler-løsning virker helt fint
 ### 1. Beregning af strøm med 2k2 Ω
 
 * Ved en typisk DCC-spænding fra Lenz på ca. 15V giver en 2,2 kΩ modstand en strøm på:
-\(\frac{15\text{\ V}}{2200\ \Omega }\approx 6,8\text{\ mA}\)
+
+$$\frac{15\text{ V}}{2200\ \Omega} \approx 6,8\text{ mA}$$
+
 * Lenz LB101 reagerer allerede fra ca. 1–2 mA, så den registrerer en enkelt vogn med 2k2 Ω uden problemer.
 
 ### 2. Den optimale DIY-strømføler til 2k2 Ω (6,8 mA)

@@ -17,7 +17,3 @@
   * [A complete DCC command station with RailCom](https://github.com/cc90202/DCC-esp32)
   * [DCCxx-ESP32-WiFi-Railcom](https://github.com/Locoduino/DCCxx-ESP32-WiFi-Railcom)
     * [DCC++ Arduino Sketch.pdf](https://github.com/DccPlusPlus/BaseStation/blob/master/DCC%2B%2B%20Arduino%20Sketch.pdf)
-  * []()
-  * []()
-  * []()
-  * []()
