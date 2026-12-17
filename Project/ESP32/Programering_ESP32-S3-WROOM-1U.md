@@ -63,6 +63,34 @@ Brug denne oversigt til at forbinde dit modul med din 3,3 V FTDI-adapter:
 4. Start upload fra din computer.
 5. Når upload er færdig, trækkes EN (Pin 3) kort til GND for at genstarte modulet og køre dit program.
 
+## USB stik firekte til ESP32-S3 Wroom-1U
+
+På et ESP32-S3-WROOM-1U-modul tilsluttes USB-dataledningerne direkte til pin 13 (GPIO19 / USB D-) og pin 14 (GPIO20 / USB D+).
+
+Modulet har indbygget native USB, så du behøver ikke en ekstern USB-til-UART-chip (som f.eks. CP2102 eller CH340) for at programmere eller debugge det.
+
+### Pin-oversigt for USB-tilslutning og Programering
+
+|USB-stik|ESP32-S3-WROOM-1U Pin|GPIO / Funktion|Bemærkning|
+|:---|:---|:---|:---|
+|D-|Pin 13|GPIO19|USB Data Minus|
+|D+|Pin 14|GPIO20|USB Data Plus|
+|GND|Pin 1 (samt 40 & 41)|GND|Fælles stel|
+|VBUS (5V)|Tilsluttes IKKE direkte|3.3V spændingsregulator|Kræver nedregulering til 3,3V (Pin 2)|
+
+### Vigtige detaljer ved opkobling
+
+* **Spænding (5V til 3,3V)**. ESP32-S3 tåler kun **3,0V – 3,6V** (optimalt 3,3V) på forsyningsbenet (Pin 2). Du skal derfor sende USB-stikkets 5V (VBUS) gennem en 3,3V spændingsregulator (f.eks. AMS1117-3.3 eller en LDO på minimum 500 mA), før strømmen føres til modulet.
+* **USB-C modstande.** Hvis du bruger et USB-C-stik, skal du sætte en 5,1 kΩ pull-down modstand fra både CC1 og CC2 til GND, ellers leverer en moderne USB-C-oplader eller computer ikke strøm.
+* **Første programmering (Boot-mode).** For at sætte et helt nyt modul i programmeringstilstand første gang, skal **Pin 27 (GPIO0)** holdes lav (forbundet til GND), mens modulet tændes eller nulstilles via **Pin 3 (EN).** Derefter kan det flashes direkte via USB.
+
+Du kan finde det fulde pinout-diagram og referencekredsløb i det officielle [Espressif ESP32-S3-WROOM-1U](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) datablad.
+
+Skal du designe dit eget printkort (PCB), eller bruger du et færdigt udviklingsboard (som f.eks. DevKitC)? Hvis du oplyser:
+
+* Type af USB-stik (USB-C, Micro-USB eller USB-A)
+* Om modulet skal fungere som USB-device eller USB-host (OTG)
+
 ## WIZ850io (W5500 Ethernet) i stedet for Wi-Fi
 
 Når du bruger en WIZ850io (W5500 Ethernet) i stedet for Wi-Fi, behøver du kun at programmere din ESP32-S3-WROOM-1U (N16R8) via FTDI én gang. Derefter kører både Home Assistant API og OTA-opdateringer direkte over Ethernet-kablet.
