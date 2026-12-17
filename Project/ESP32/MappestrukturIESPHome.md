@@ -18,7 +18,6 @@ Jeg lægger alle dine pakkefiler i en undermappe kaldet packages/ i din ESPHome-
     └── 4_signaler_lys.yaml         <-- 8 signaler (PCA9685 + TBD62183) + 30 SK6812
 ```
 
-
 ## 2. Hovedfil: modelbane-central-1.yaml
 
 Denne fil er helt kort og styrer kun enhedens navn, API-nøgle og hvilke packages der skal indlæses:
