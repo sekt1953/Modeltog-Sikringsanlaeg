@@ -91,6 +91,34 @@ Skal du designe dit eget printkort (PCB), eller bruger du et færdigt udviklings
 * Type af USB-stik (USB-C, Micro-USB eller USB-A)
 * Om modulet skal fungere som USB-device eller USB-host (OTG)
 
+## USB-A Pinout
+
+På et standard USB-A-stik (USB 2.0 med 4 ben) er pinout-rækkefølgen fra venstre mod højre (når du kigger ind i hun-stikket med plastiktungen nederst): Pin 1 er VBUS (5V), Pin 2 er D-, Pin 3 er D+, og Pin 4 er GND.
+
+### Pin-oversigt og farvekode for USB-A
+
+Hvis du klipper et gammelt USB-A-kabel over for at lodde det direkte på dit projekt, følger ledningerne næsten altid denne standardfarvekode:
+
+|Pin|Navn|Standard farve|Funktion|Tilslutning til ESP32-S3-WROOM-1U|
+|:---|:---|:---|:---|:---|
+|1|VBUS|Rød|+5V strømforsyning|Til 3,3V spændingsregulator (IKKE direkte på ESP32!)|
+|2|D-|Hvid|Data Minus|Pin 13 (GPIO19)|
+|3|D+|Grøn|Data Plus|Pin 14 (GPIO20)|
+|4|GND|Sort|Stel / Jord|Pin 1 (GND) samt regulator GND|
+
+### Vigtige forholdsregler ved USB-A
+
+* **Skærm (Shield):** Metalhuset omkring selve stikket (og evt. fletværket i kablet) bør forbindes til GND – eventuelt gennem en 1 MΩ modstand parallelt med en 4,7 nF kondensator for at undgå støj, men direkte til GND virker også til hobbyprojekter.
+* **Ingen CC-modstande nødvendige:** Modsat USB-C kræver USB-A ingen ekstra modstande for at få 5V ud af computeren – så snart kablet sættes i, er der 5V på den røde ledning.
+* **Mål altid med multimeter:** Hvis du genbruger et billigt ladekabel, kan farverne i sjældne tilfælde afvige, eller dataledningerne (hvid/grøn) kan mangle helt. Mål derfor altid efter, før du sætter strøm til.
+
+Bruger du et **løst USB-A-stik** til lodning på print, eller et **overklippet kabel?** Hvis du oplyser:
+
+* Hvilken 3,3V spændingsregulator du bruger
+* Om du har brug for ekstra beskyttelse (ESD-dioder eller sikring)
+
+kan jeg tegne den præcise opkobling til dig.
+
 ## WIZ850io (W5500 Ethernet) i stedet for Wi-Fi
 
 Når du bruger en WIZ850io (W5500 Ethernet) i stedet for Wi-Fi, behøver du kun at programmere din ESP32-S3-WROOM-1U (N16R8) via FTDI én gang. Derefter kører både Home Assistant API og OTA-opdateringer direkte over Ethernet-kablet.
