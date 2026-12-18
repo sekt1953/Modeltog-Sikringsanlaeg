@@ -25,8 +25,11 @@ Transceivers](https://www.ti.com/lit/an/slla337a/slla337a.pdf)
 * [Goobay Højttalerkabel 2x1.5 mm CCA - 100m (Rød/Sort)](https://www.avxperten.dk/hoejttaler-kabler/hoejttalerkabel-cca-2x1-5-mm-100m-roed-sort.asp)
 * [Kabel splitter - SPL-42](./Kabeling/SPL-42.png)
 
+## [KiCad](../../KiCad_Vejledning/README.md)
 
-## KiCad
+### *.kicad_sym vs *.kicad_symdir
+
+* [*.kicad_sym vs *.kicad_symdir](../../KiCad_Vejledning/README.md#kopi-symbolfootprint--3d-files-med-kicad_symdir)
 
 ### Track impedans
 

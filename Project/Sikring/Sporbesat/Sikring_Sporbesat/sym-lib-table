@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "ESP32_PCB1") (type "KiCad") (uri "/home/sekt/GitHub/Modeltog-Sikringsanlaeg/Project/ESP32/Lib/ESP32_PCB.kicad_sym") (options "") (descr ""))
+)

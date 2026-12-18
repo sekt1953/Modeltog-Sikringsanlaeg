@@ -1095,7 +1095,7 @@
         "uuid": "dec11cf7-2ac3-4efe-90e0-405e9d00ec47"
       }
     ],
-    "used_designators": "SW1-2,M1,H1-4,RV1,J1-15,#PWR1-46,C1-11,D1-19,Q1-8,U1-18,R1-22,TP1-16",
+    "used_designators": "TP1-16,R1-22,U1-18,Q1-8,D1-19,C1-11,#PWR1-46,J1-15,RV1,H1-4,M1,SW1-2",
     "variants": [
       {
         "name": "mouser"
