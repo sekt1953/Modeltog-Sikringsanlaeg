@@ -23,4 +23,4 @@
     * Vgss: +-20V
     * Package/Case:	D2PAK-3 (TO-263-3)
 * PCB Modules
-  * TB6612FNG-177
+  * 2 stk TB6612FNG-177
