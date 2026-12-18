@@ -27,10 +27,6 @@ Transceivers](https://www.ti.com/lit/an/slla337a/slla337a.pdf)
 
 ## [KiCad](../../KiCad_Vejledning/README.md)
 
-### *.kicad_sym vs *.kicad_symdir
-
-* [*.kicad_sym vs *.kicad_symdir](../../KiCad_Vejledning/README.md#kopi-symbolfootprint--3d-files-med-kicad_symdir)
-
 ### Track impedans
 
 * [Sierra Circuits - Impedance](https://impedance.app.protoexpress.com/)
@@ -45,6 +41,7 @@ Transceivers](https://www.ti.com/lit/an/slla337a/slla337a.pdf)
   * [Footprints](https://youtu.be/xpBpxipfXFA?list=PLhEL_BCoP-PsyjJb1Pl8QnrqaBn_YuJ7R&t=219 "DIY Hideout")
   * [Linking Symbol with Footprint](https://youtu.be/xpBpxipfXFA?list=PLhEL_BCoP-PsyjJb1Pl8QnrqaBn_YuJ7R&t=411 "DIY Hideout")
   * [Preview Symbol & Footprint](https://youtu.be/xpBpxipfXFA?list=PLhEL_BCoP-PsyjJb1Pl8QnrqaBn_YuJ7R&t=438 "DIY Hideout")
+  * [*.kicad_sym vs *.kicad_symdir](../../KiCad_Vejledning/README.md#kopi-symbolfootprint--3d-files-med-kicad_symdir)
 * [KiCad Tutorial: How to Create a Custom Footprint](https://youtu.be/sDvQ3Wh98AI "AISLER")
 * [FreeCAD Export to KiCAD](https://youtu.be/JjDKCBUYoPU "mathcodeprint")
 
