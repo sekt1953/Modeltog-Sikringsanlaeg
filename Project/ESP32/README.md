@@ -7,8 +7,8 @@
 * Opbygning
   * [Modulopbyggede printlayout](./ModulopbyggedePrintlayout.md)
   * [Mappestruktur i ESPHome](./MappestrukturIESPHome.md)
-* []()
-* []()
+* ESP32 PCB
+  * [Bom for ESP32 pcb](./ESP32_Bom.md)
 * []()
 * []()
 * []()
