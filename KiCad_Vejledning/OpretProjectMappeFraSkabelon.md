@@ -32,8 +32,8 @@ for NAME in "${TARGETS[@]}"; do
     cp -r "$SOURCE_DIR" "$DEST"
     mkdir -p "$DEST/meta"
 
-    # Omdøb projektfiler (.kicad_pro, .kicad_sch, .kicad_pcb) til at matche mappenavnet
-    for EXT in kicad_pro kicad_sch kicad_pcb; do
+    # Omdøb projektfiler (.kicad_pro, .kicad_sch, .kicad_pcb, .kicad_wks) til at matche mappenavnet
+    for EXT in kicad_pro kicad_sch kicad_pcb kicad_wks; do
         if [ -f "$DEST/$BASE_TEMPLATE.$EXT" ]; then
             mv "$DEST/$BASE_TEMPLATE.$EXT" "$DEST/$NAME.$EXT"
         fi
@@ -160,35 +160,118 @@ chmod +x ~/opret_kicad_skabeloner.sh
 Gem koden herunder som tegningshoved.kicad_wks i dine skabelonmapper. Det tilpasser sig automatisk enhver papirstørrelse (A4, A3 osv.) og udfylder titel, revision, dato og arknummer automatisk fra dine projektindstillinger:
 
 ```lisp
-(kicad_wks (version 20220228) (generator "pl_editor")
-  (setup (textsize 1.5 1.5) (linewidth 0.15) (textlinewidth 0.15)
-    (left_margin 10) (right_margin 10) (top_margin 10) (bottom_margin 10)
+(kicad_wks 
+  (version 20220228)
+  (generator "pl_editor")
+  (setup 
+    (textsize 1.5 1.5) 
+    (linewidth 0.15) 
+    (textlinewidth 0.15)
+    (left_margin 10) 
+    (right_margin 10) 
+    (top_margin 10) 
+    (bottom_margin 10)
   )
   # Ydre ramme
-  (rect (name "YdreRamme") (start 100 100 ltcorner) (end 100 100 rbcorner) (linewidth 0.3))
+  (rect 
+    (name "YdreRamme") 
+    (start 100 100 ltcorner) 
+    (end 100 100 rbcorner) 
+    (linewidth 0.3)
+  )
   # Tegningshoved-boks i nederste højre hjørne (110 mm bred x 32 mm høj)
-  (rect (name "TitelBoks") (start 110 32 rbcorner) (end 0 0 rbcorner) (linewidth 0.3))
+  (rect  
+    (name "TitelBoks") 
+    (start 110 32 rbcorner) 
+    (end 0 0 rbcorner) 
+    (linewidth 0.3)
+  )
   # Vandrette skillelinjer
-  (line (name "Linje1") (start 110 24 rbcorner) (end 0 24 rbcorner) (linewidth 0.15))
-  (line (name "Linje2") (start 110 16 rbcorner) (end 0 16 rbcorner) (linewidth 0.15))
-  (line (name "Linje3") (start 110 8 rbcorner) (end 0 8 rbcorner) (linewidth 0.15))
+  (line 
+    (name "Linje1") 
+    (start 110 24 rbcorner) 
+    (end 0 24 rbcorner) 
+    (linewidth 0.15)
+  )
+  (line 
+    (name "Linje2") 
+    (start 110 16 rbcorner) 
+    (end 0 16 rbcorner) 
+    (linewidth 0.15)
+  )
+  (line 
+    (name "Linje3") 
+    (start 110 8 rbcorner) 
+    (end 0 8 rbcorner) 
+    (linewidth 0.15)
+  )
   # Lodrette skillelinjer
-  (line (name "Lodret1") (start 55 16 rbcorner) (end 55 0 rbcorner) (linewidth 0.15))
-  (line (name "Lodret2") (start 28 16 rbcorner) (end 28 0 rbcorner) (linewidth 0.15))
-
+  (line
+    (name "Lodret1") 
+    (start 55 16 rbcorner) 
+    (end 55 0 rbcorner) 
+    (linewidth 0.15)
+  )
+  (line 
+    (name "Lodret2") 
+    (start 28 16 rbcorner) 
+    (end 28 0 rbcorner) 
+    (linewidth 0.15)
+  )
   # --- Tekstfelter med KiCad auto-variabler ---
   # Række 1: Projekttitel
-  (tbtext "PROJEKT: ${TITLE}" (name "Titel") (pos 108 26.5 rbcorner) (font (size 2.2 2.2) bold))
+  (tbtext 
+    "PROJEKT: ${TITLE}"
+    (name "Titel") 
+    (pos 108 26.5 rbcorner) 
+    (font (size 2.2 2.2) bold)
+  )
   # Række 2: Ark-titel / Delkredsløb
-  (tbtext "ARK: ${SHEETNAME}" (name "ArkNavn") (pos 108 18.5 rbcorner) (font (size 1.6 1.6)))
+  (tbtext
+    "ARK: ${SHEETNAME}"
+    (name "ArkNavn") 
+    (pos 108 18.5 rbcorner) 
+    (font (size 1.6 1.6))
+  )
   # Række 3: Firma / Konstruktør & Revision
-  (tbtext "FIRMA: ${COMPANY}" (name "Firma") (pos 108 10.5 rbcorner) (font (size 1.5 1.5)))
-  (tbtext "REV: ${REVISION}" (name "Revision") (pos 53 10.5 rbcorner) (font (size 1.5 1.5) bold))
-  (tbtext "STR: ${PAPER}" (name "Papir") (pos 26 10.5 rbcorner) (font (size 1.4 1.4)))
+  (tbtext
+    "FIRMA: ${COMPANY}" 
+    (name "Firma") 
+    (pos 108 10.5 rbcorner) 
+    (font (size 1.5 1.5))
+  )
+  (tbtext
+    "REV: ${REVISION}" 
+    (name "Revision") 
+    (pos 53 10.5 rbcorner) 
+    (font (size 1.5 1.5) bold)
+  )
+  (tbtext
+    "STR: ${PAPER}" 
+    (name "Papir") 
+    (pos 26 10.5 rbcorner) 
+    (font (size 1.4 1.4))
+  )
   # Række 4: Filnavn, Dato & Sidetal
-  (tbtext "FIL: ${FILENAME}" (name "Filnavn") (pos 108 2.5 rbcorner) (font (size 1.4 1.4)))
-  (tbtext "DATO: ${ISSUE_DATE}" (name "Dato") (pos 53 2.5 rbcorner) (font (size 1.4 1.4)))
-  (tbtext "SIDE: ${SHEETPATH} (${#}/${##})" (name "Side") (pos 26 2.5 rbcorner) (font (size 1.4 1.4)))
+  (tbtext
+    "FIL: ${FILENAME}" 
+    (name "Filnavn") 
+    (pos 108 2.5 rbcorner) 
+    (font (size 1.4 1.4))
+  )
+  (tbtext
+    "DATO: ${ISSUE_DATE}" 
+    (name "Dato") 
+    (pos 53 2.5 rbcorner) 
+    (font (size 1.4 1.4))
+  )
+  (tbtext
+    "SIDE: ${SHEETPATH} (${#}/${##})" 
+    (name "Side") 
+    (pos 26 2.5 rbcorner) 
+    (font (size 1.4 1.4))
+  )
+)
 )
 ```
 
@@ -221,6 +304,7 @@ Gem koden herunder som tegningshoved.kicad_wks i dine skabelonmapper. Det tilpas
 Kør denne kommando i terminalen. Den bruger Python (PIL/Pillow, som følger med Ubuntu) til at oprette et farvekodet 64×64 px ikon i hver af dine fire meta/-mapper (blå for JLCPCB, grøn/orange for AISLER med tydeligt 2L / 4L mærke):
 
 ```bash
+cat << 'EOF2' > ~/opret_kicad_icon
 python3 - << 'EOF'
 import os
 from PIL import Image, ImageDraw
@@ -244,6 +328,13 @@ for folder, (bg, line1, line2) in icons.items():
         img.save(os.path.join(meta_dir, "icon.png"))
         print(f"Oprettet ikon for {folder}")
 EOF
+EOF2
+```
+
+### Kald filen med  kommandoen "source"
+
+```bash
+source opret_kicad_icon
 ```
 
 ## Vi får nu et resultat som dette

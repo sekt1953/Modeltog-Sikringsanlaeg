@@ -1,0 +1,56 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3d660d96-ee5d-42c3-9f68-65e2c761d014")
+	(paper "A4")
+	(title_block
+		(company "OMJK")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+	(embedded_files
+		(file
+			(name "demo.kicad_wks")
+			(type worksheet)
+			(data |KLUv/WBWCQUVAKYcXCcAzboBHLUQSWjbzxXQwqa60/7khD4oIPd6QImtZMdswE3+/69FWARPAEkA
+				VgBvL87+RkMvbK5Uc+eG+YxrDdkP5M1n9MEr1RryafYI2j2EP0OhWHAN7x18YD/Mo5ljNO7xtT+v
+				V9c0ou6GIoxcLe2uOzAUi47zgMkmRjmMX22mWUbuLPf68UP4Xy8hJCND2YG4WKU/nfN7vV6LvQYf
+				B7Paxa49ffbNN9g7+fFX3zaLRY6cVXdADLv57/zuPfZt1sf8Mjb7AZfJIlmqTLMXOyKlMF0c/BJF
+				jw36cXAEdgWBqi6TAmYiSSgDiQD5SIbdkefBkGhisqQJZkqoKkoigAf85+Te27n+1THuZOh3DQwy
+				ckudKBle1wUbUiwCi8YjyggUIUeMQP2IEGqrMlE6dXKblcC4UJEsFAQJpMCSLNY0FVRRBD0OilSZ
+				DigCSoBRbT5lyAN7OrAoS3tqxc4ov/umAhCYAMioxz+3azN8nZuWgImgIUllqKYkBUmS1mBEpgap
+				OrDIAODvMK9BLCYwBXlIcM5ZAZsvp8hQL6J4ELJGG4RddJ8HRPB4+l/7R5AKSwnfmBX/wViGg/AK
+				cDfrDLGaIMAZy7xVT4+zAB8iZK/TOivlqrOWoK0mq6ACTW6BSo97Sp9d6iFScAHQ2gHcNVK1/ioe
+				gBWTAVumwC/uKJ4Q4F/BzAmYrRk+BkHPumQqm7RsEeVojpK9K3wLg0b04AilxF8AQmQ6j943ho4w
+				QF9mTfm43pZIIhTfid5EEt3fTjnxnuDOuLEs4Z1dBkDQ8okS1RGZNjNrAnzkxT1CajjtUkFw7Zk3
+				n7BjF2yO9wQ6IIwEFsguIc+ZZA2dyAoRqICGP0q9E3d07Jf6yV2i0IR3hf7ftAjZDrADUB5gqg==|
+			)
+			(checksum "F5CD60F14321DCC8C72F04806C9C527A")
+		)
+		(file
+			(name "project_default.kicad_wks")
+			(type worksheet)
+			(data |KLUv/WBxBqUWAPZkdClAdToDyUJUFUWxU7O1X/RuRzptdr2s9AbmrmSm+J1hAqBUMGKpaETgAmMA
+				YwBpANmzqHH2A5okKX7jEHTBDyBvzhc83VwiVZx9atttJWFKhvKox+z/AXOxHbSXclhVbeuYfS4O
+				25tVy7zqnP2Eyl1mP2AGatih8RQ4vpnitk3KPhucxt3eWuJOZS9FVSikoipmAYyNmwpuwxyA22Tr
+				2ONYxfKdc+PQ0s81EGtbKV7I2Ll+k0t89bAxeJK8tm3Z22JYzFR6YxMsVnrnEnfY9vWleEFD2Klb
+				Kkm2WlJ/MwHi0Hb2idviK8qjpm3PmOYy+wx4gTdJbSAsNpZhY3FsyRE3iPhxBzdnOF7wkztw2bO9
+				o8WBwb2hbS/vKeDqMF/law3u+C6dZeNxAgfz2LnmLLbpYs4d21sUXzEP9wjSimnKcDOKPqSRennY
+				5HHnsUe5FPu7wWBocJy2WFzMBY1GIoA5XQKES9AaZHdRvgenk1Q6oc7T6VQ230PCdZiR5g5r54Tf
+				TCUv2BS1o0LB4HA9UY7XcR4c7+skFppNpVP5dN5CA2kenMwm8sh4lUlNtXfCMSyWRRTOpb2XI05J
+				XCd3JCbjsDU2m6KazEPzdR2lc/EeAXKgUS1kZkZEIhEpaJrhYMYIzV0d6EGaXSdIzcWNB6IgFfIe
+				68muPBRp7CgUkKDPXBRAgvbLcnKTayjgA94HGbONqHsWL8L3I2KBYi1LokNgsMTwB8NPeAeuITqH
+				PxoIXsCHGp8IXMsWRrY+IscWlHWEig+2LqxxTsAgpu1BwbiAJT4t9DPvwUYDtfpJnA5ZgCd5M60A
+				mSakchqYpjKtkmg1Ht9mh5gcbLAjfI81ow1Wx0gvGmL2apkQkmUQXC77N3mRr11Ell2Wsup6gzhG
+				k0ao8KoalBteDT4K14Gh7gNRd3YsSnWeI9s8muxHO8yGDh3jshxSN5yd3iFI/YA2CH4=|
+			)
+			(checksum "28D81F96EEA340774F14FB9DAE9F70B3")
+		)
+	)
+)
