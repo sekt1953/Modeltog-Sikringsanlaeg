@@ -1,8 +1,9 @@
 # KiCad 10.0 Vejledninger for mit project
 
-## [Install KiCad on Ubuntu](./InstallOnUbuntu.md)
+## Install KiCad on Ubuntu
 
 * [install KiCad via the PPA](./InstallOnUbuntu.md#1008-stable-release-installation)
+* [Opret project mappe fra skabelon](./OpretProjectMappeFraSkabelon.md)
 
 ## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
 
