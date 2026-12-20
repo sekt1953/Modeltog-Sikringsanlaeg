@@ -3,7 +3,7 @@
 ## Install KiCad on Ubuntu
 
 * [install KiCad via the PPA](./InstallOnUbuntu.md#1008-stable-release-installation)
-* [Opret project mappe fra skabelon](./OpretProjectMappeFraSkabelon.md)
+* [Opret template for JLCPCB & AISLER 2 & 4 Lag's PCB fra tenplate](./OpretProjectMappeFraSkabelon.md)
 
 ## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
 
