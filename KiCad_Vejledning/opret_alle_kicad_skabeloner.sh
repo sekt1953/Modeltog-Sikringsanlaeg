@@ -351,3 +351,4 @@ for folder, (bg, line1, line2) in icons.items():
 IMGEOF
 
 echo "Færdig! Alle 6 icon.png"
+
