@@ -1,9 +1,8 @@
 # KiCad 10.0 Vejledninger for mit project
 
-## Install KiCad on Ubuntu
+## install KiCad på Ubuntu med PPA ikke Appimages
 
-* [install KiCad via the PPA](./InstallOnUbuntu.md#1008-stable-release-installation)
-* [Opret template for JLCPCB & AISLER 2 & 4 Lag's PCB fra tenplate](./OpretProjectMappeFraSkabelon.md)
+* [Installerer KiCad via med PPA på Linux](./Install_KiCad_med%20PPA.md)
 
 ## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
 
