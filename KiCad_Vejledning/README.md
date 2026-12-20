@@ -4,7 +4,9 @@
 
 * [Installerer KiCad via med PPA på Linux](./Install_KiCad_med_PPA.md#install-kicad-på-ubuntu-med-ppa-ikke-appimages)
 * [Automatiserede opretrelse af kicad-skabeloner automatiserede](./Install_KiCad_med_PPA.md#automatiserede-opretrelse-af-kicad-skabeloner-automatiserede)
-  * [Script: opret_alle_kicad_skabeloner.sh](./Install_KiCad_med_PPA.md#script--opret_alle_kicad_skabelonersh)
+  * [Script: ~/opret_alle_kicad_skabeloner.sh](./Install_KiCad_med_PPA.md#script--opret_alle_kicad_skabelonersh)
+* [Generer icon.png (64×64 px) til alle 4 skabeloner](./OpretProjectMappeFraSkabelon.md#generer-iconpng-6464-px-til-alle-4-skabeloner-på-ubuntu)
+  * source ~/opret_kicad_icon
 
 ## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
 

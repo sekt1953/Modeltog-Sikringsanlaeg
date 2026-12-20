@@ -220,7 +220,7 @@ cat << 'DRU' > "$TEMPLATE_DIR/PCBWay_4Lag/PCBWay_4Lag.kicad_dru"
 (rule "Power_5A_Clearance" (condition "A.NetClass == 'Power_5A' || B.NetClass == 'Power_5A'") (constraint clearance (min 0.30mm)))
 DRU
 
-cat << 'HTML' > "$TEMPLATE_DIR/PCBWay_2Lag/meta/info.html"
+cat << 'HTML' > "$TEMPLATE_DIR/PCBWay_4Lag/meta/info.html"
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>PCBWay 4-lags</title></head><body>
   <h2>PCBWay 4-lags Standard (1 oz)</h2>
@@ -318,4 +318,36 @@ for folder, classes in configs.items():
         print(f"Sprang over (ikke fundet): {pro_file}")
 PYEOF
 
-echo "Færdig! Alle 6 skabeloner er 100% køreklar i $TEMPLATE_DIR"
+echo "Færdig! Alle 6 skabeloner er 100% køreklar"
+
+#---------------------------------------------------------
+# 8. Opretter icon.png i $TEMPLATE_DIR/<folder>/meta
+#---------------------------------------------------------
+
+python3 - << 'IMGEOF'
+import os
+from PIL import Image, ImageDraw
+
+base = os.path.expanduser("~/.local/share/kicad/10.0/template")
+icons = {
+    "JLCPCB_2Lag": ("#1565C0", "JLC", "2L"),
+    "JLCPCB_4Lag_7628": ("#0D47A1", "JLC", "4L"),
+    "AISLER_2Lag_HASL": ("#2E7D32", "AIS", "2L"),
+    "AISLER_4Lag_ENIG": ("#E65100", "AIS", "4L"),
+    "PCBWay_2Lag":      ("#00838F", "PCB", "2L"),
+    "PCBWay_4Lag":      ("#AD1457", "PCB", "4L"),
+}
+
+for folder, (bg, line1, line2) in icons.items():
+    meta_dir = os.path.join(base, folder, "meta")
+    if os.path.isdir(meta_dir):
+        img = Image.new("RGB", (64, 64), bg)
+        draw = ImageDraw.Draw(img)
+        draw.rectangle([2, 2, 61, 61], outline="#FFFFFF", width=2)
+        draw.text((14, 14), line1, fill="#FFFFFF")
+        draw.text((22, 36), line2, fill="#FFEB3B")
+        img.save(os.path.join(meta_dir, "icon.png"))
+        print(f"Oprettet ikon for {folder}")
+IMGEOF
+
+echo "Færdig! Alle 6 icon.png"

@@ -334,7 +334,39 @@ for folder, classes in configs.items():
         print(f"Sprang over (ikke fundet): {pro_file}")
 PYEOF
 
-echo "Færdig! Alle 6 skabeloner er 100% køreklar i $TEMPLATE_DIR"
+echo "Færdig! Alle 6 skabeloner er 100% køreklar"
+
+#---------------------------------------------------------
+# 8. Opretter icon.png i $TEMPLATE_DIR/<folder>/meta
+#---------------------------------------------------------
+
+python3 - << 'IMGEOF'
+import os
+from PIL import Image, ImageDraw
+
+base = os.path.expanduser("~/.local/share/kicad/10.0/template")
+icons = {
+    "JLCPCB_2Lag": ("#1565C0", "JLC", "2L"),
+    "JLCPCB_4Lag_7628": ("#0D47A1", "JLC", "4L"),
+    "AISLER_2Lag_HASL": ("#2E7D32", "AIS", "2L"),
+    "AISLER_4Lag_ENIG": ("#E65100", "AIS", "4L"),
+    "PCBWay_2Lag":      ("#00838F", "PCB", "2L"),
+    "PCBWay_4Lag":      ("#AD1457", "PCB", "4L"),
+}
+
+for folder, (bg, line1, line2) in icons.items():
+    meta_dir = os.path.join(base, folder, "meta")
+    if os.path.isdir(meta_dir):
+        img = Image.new("RGB", (64, 64), bg)
+        draw = ImageDraw.Draw(img)
+        draw.rectangle([2, 2, 61, 61], outline="#FFFFFF", width=2)
+        draw.text((14, 14), line1, fill="#FFFFFF")
+        draw.text((22, 36), line2, fill="#FFEB3B")
+        img.save(os.path.join(meta_dir, "icon.png"))
+        print(f"Oprettet ikon for {folder}")
+IMGEOF
+
+echo "Færdig! Alle 6 icon.png"
 EOF
 ```
 

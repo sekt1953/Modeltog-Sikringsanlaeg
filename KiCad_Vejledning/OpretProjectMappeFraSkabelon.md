@@ -315,6 +315,8 @@ icons = {
     "JLCPCB_4Lag_7628": ("#0D47A1", "JLC", "4L"),
     "AISLER_2Lag_HASL": ("#2E7D32", "AIS", "2L"),
     "AISLER_4Lag_ENIG": ("#E65100", "AIS", "4L"),
+    "PCBWay_2Lag":      ("#00838F", "PCB", "2L"),
+    "PCBWay_4Lag":      ("#AD1457", "PCB", "4L"),
 }
 
 for folder, (bg, line1, line2) in icons.items():
