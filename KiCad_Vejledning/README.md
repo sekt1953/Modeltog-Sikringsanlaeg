@@ -20,6 +20,10 @@
     4. **Power_5A** (2.50 mm bane + 5 vias): Op til 5,0A
     5. **RF_50R** (50 Ω Single-Ended)
     6. **USB_90R** (90 Ω Differential Pair)
+  * Stackups til de tre 4-lags skabeloner (Mangler!!!)
+    * LCPCB_4Lag_7628
+    * AISLER_4Lag_ENIG
+    * PCBWay_4Lag
   * En vigtig tommelfingerregel ved 4-lags print
     * På 4-lags print hos f.eks. JLCPCB er de indre kobberlag (In1.Cu og In2.Cu) ofte kun 0,5 oz (17,5 µm) – altså halvt så tykke som de ydre lag. Hvis du trækker en Power-bane på 0.50 mm på et indre lag i stedet for et ydre lag, bør du derfor regne med ca. det halve i strømkapacitet (ca. 0,6 A – 0,8 A) – eller bruge et helt kobberplan (zone) på det indre lag i stedet for en enkelt bane.
   * Script:
