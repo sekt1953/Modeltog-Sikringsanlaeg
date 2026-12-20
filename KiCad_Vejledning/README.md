@@ -3,7 +3,7 @@
 ## install KiCad på Ubuntu med PPA ikke Appimages
 
 * [Installerer KiCad via med PPA på Linux](./Install_KiCad_med_PPA.md#install-kicad-på-ubuntu-med-ppa-ikke-appimages)
-* [Automatiserede opretrelse af kicad-skabeloner automatiserede](./Install_KiCad_med_PPA.md#automatiserede-opretrelse-af-kicad-skabeloner-automatiserede)
+* Beskrivelse af Script til oprettelse af Templates fra Master kan [Ses Her](./automatiserede_script_kicad_skabeloner.md)
   * Oprette 6 Template
     1. JLCPCB_2Lag
     2. JLCPCB_4Lag_7628
@@ -20,6 +20,8 @@
     4. **Power_5A** (2.50 mm bane + 5 vias): Op til 5,0A
     5. **RF_50R** (50 Ω Single-Ended)
     6. **USB_90R** (90 Ω Differential Pair)
+  * En vigtig tommelfingerregel ved 4-lags print
+    * På 4-lags print hos f.eks. JLCPCB er de indre kobberlag (In1.Cu og In2.Cu) ofte kun 0,5 oz (17,5 µm) – altså halvt så tykke som de ydre lag. Hvis du trækker en Power-bane på 0.50 mm på et indre lag i stedet for et ydre lag, bør du derfor regne med ca. det halve i strømkapacitet (ca. 0,6 A – 0,8 A) – eller bruge et helt kobberplan (zone) på det indre lag i stedet for en enkelt bane.
   * Script:
     * [Her er script til oprettelse af filen: opret_alle_kicad_skabeloner.sh ](./automatiserede_script_kicad_skabeloner.md)
     * For at hente scriptet klik [opret_alle_kicad_skabeloner.sh](./opret_alle_kicad_skabeloner.sh)
