@@ -1,4 +1,4 @@
-# Opret helt automatiserede kicad-skabeloner
+# Automatiserede opretrelse af kicad-skabeloner automatiserede
 
 Scriptet til at sætte **4 kobberlag og Net Classes direkte ind i `.kicad_pcb`-filerne** automatisk (så du slipper for at åbne dem manuelt i KiCad bagefter), kan vi tilføje det – sig bare til!
 
