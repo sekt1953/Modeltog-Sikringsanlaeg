@@ -45,7 +45,7 @@ for NAME in "${TARGETS[@]}"; do
     cp -r "$SOURCE_DIR" "$DEST"
     mkdir -p "$DEST/meta"
 
-    for EXT in kicad_pro kicad_sch kicad_pcb; do
+    for EXT in kicad_pro kicad_sch kicad_pcb kicad_prl kicad_wks; do
         if [ -f "$DEST/$BASE_TEMPLATE.$EXT" ]; then
             mv "$DEST/$BASE_TEMPLATE.$EXT" "$DEST/$NAME.$EXT"
         fi

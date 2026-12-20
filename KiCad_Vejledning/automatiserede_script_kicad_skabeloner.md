@@ -61,7 +61,7 @@ for NAME in "${TARGETS[@]}"; do
     cp -r "$SOURCE_DIR" "$DEST"
     mkdir -p "$DEST/meta"
 
-    for EXT in kicad_pro kicad_sch kicad_pcb; do
+    for EXT in kicad_pro kicad_sch kicad_pcb kicad_prl kicad_wks; do
         if [ -f "$DEST/$BASE_TEMPLATE.$EXT" ]; then
             mv "$DEST/$BASE_TEMPLATE.$EXT" "$DEST/$NAME.$EXT"
         fi
@@ -236,7 +236,7 @@ cat << 'DRU' > "$TEMPLATE_DIR/PCBWay_4Lag/PCBWay_4Lag.kicad_dru"
 (rule "Power_5A_Clearance" (condition "A.NetClass == 'Power_5A' || B.NetClass == 'Power_5A'") (constraint clearance (min 0.30mm)))
 DRU
 
-cat << 'HTML' > "$TEMPLATE_DIR/PCBWay_2Lag/meta/info.html"
+cat << 'HTML' > "$TEMPLATE_DIR/PCBWay_4Lag/meta/info.html"
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>PCBWay 4-lags</title></head><body>
   <h2>PCBWay 4-lags Standard (1 oz)</h2>
