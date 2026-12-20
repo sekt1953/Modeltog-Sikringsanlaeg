@@ -4,9 +4,29 @@
 
 * [Installerer KiCad via med PPA på Linux](./Install_KiCad_med_PPA.md#install-kicad-på-ubuntu-med-ppa-ikke-appimages)
 * [Automatiserede opretrelse af kicad-skabeloner automatiserede](./Install_KiCad_med_PPA.md#automatiserede-opretrelse-af-kicad-skabeloner-automatiserede)
-  * [Script: ~/opret_alle_kicad_skabeloner.sh](./Install_KiCad_med_PPA.md#script--opret_alle_kicad_skabelonersh)
-* [Generer icon.png (64×64 px) til alle 4 skabeloner](./OpretProjectMappeFraSkabelon.md#generer-iconpng-6464-px-til-alle-4-skabeloner-på-ubuntu)
-  * source ~/opret_kicad_icon
+  * Oprette 6 Template
+    1. JLCPCB_2Lag
+    2. JLCPCB_4Lag_7628
+    3. AISLER_2Lag_HASL
+    4. AISLER_4Lag_ENIG
+    5. PCBWay_2Lag
+    6. PCBWay_4Lag
+    7. Opretter ***meta/info.html*** i alle 6. Template
+    8. Opretter **icon.png** i ***$TEMPLATE_DIR/\<folder\>/meta***
+  * Opdater .kicad_pro (Net Classes)
+    1. **Default** (0.20 mm – 0.25 mm bane) og en standard-via på 0.30 mm hul / 0.60 mm diameter.
+    2. **Power_300mA** (0.35 mm bane): Op til ca. 0,3A – 0,5A
+    3. **Power_1A** (0.50 – 0.60 mm bane): Op til ca. 1,0A – 1,5A
+    4. **Power_5A** (2.50 mm bane + 5 vias): Op til 5,0A
+    5. **RF_50R** (50 Ω Single-Ended)
+    6. **USB_90R** (90 Ω Differential Pair)
+  * Script:
+    * [Her er script til oprettelse af filen: opret_alle_kicad_skabeloner.sh ](./automatiserede_script_kicad_skabeloner.md)
+    * For at hente scriptet klik [opret_alle_kicad_skabeloner.sh](./opret_alle_kicad_skabeloner.sh)
+    * Tilføj kørselstilladelse til en fil eller mappe på Linux systemer
+      * **chmod +x ~/opret_alle_kicad_skabeloner.sh**
+    * Sådan kører du det scriptet
+      * **~/opret_alle_kicad_skabeloner.sh <Min_Skabelon>**
 
 ## [Kopi symbol,footprint & 3D files med .kicad_symdir](./KopiSymbolFootprint3DFfilesSynDir.md)
 
