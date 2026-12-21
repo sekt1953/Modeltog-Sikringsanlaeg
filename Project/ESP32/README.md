@@ -12,6 +12,10 @@
   * [Mappestruktur i ESPHome](./MappestrukturIESPHome.md)
 * ESP32 PCB
   * [Bom for ESP32 pcb](./ESP32_Bom.md)
+    * [Libraries](./Libraries/)
+      * [3Dmodel](./Libraries/3Dmodel/)
+      * [footprint](./Libraries/footprint/)
+      * [symbols](./Libraries/symbols/)
 * []()
 * []()
 * []()
