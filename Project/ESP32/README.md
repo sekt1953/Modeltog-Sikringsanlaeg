@@ -1,9 +1,12 @@
 # Programering ESP32 Wroom-1U R8N16
 
 * Vejledning
-  * [Programering ESP32-S3-WROOM-1U N16R8](./Programering_ESP32-S3-WROOM-1U.md)
-  * [Udnyt PSRam i ESP32-S3 Wroom-1U](./UdnytPSRamIESP32.md)
-  * [Debug-sensor i din YAML](./debug-sensor.md)
+  * [Programering ESP32-S3-WROOM-1U N16R8](./Vejledninger/Programering_ESP32-S3-WROOM-1U.md)
+  * [Udnyt PSRam i ESP32-S3 Wroom-1U](./Vejledninger/UdnytPSRamIESP32.md)
+  * [Debug-sensor i din YAML](./Vejledninger/./debug-sensor.md)
+  * Power
+    * [Polaritets beskyttelse P-Channel Mosfet](./Vejledninger/polaritetsbeskyttelse.md)
+    * [Afkoblings kondensator og brug af disse](./Vejledninger/AfkoblingsKondensator.md)
 * Opbygning
   * [Modulopbyggede printlayout](./ModulopbyggedePrintlayout.md)
   * [Mappestruktur i ESPHome](./MappestrukturIESPHome.md)
