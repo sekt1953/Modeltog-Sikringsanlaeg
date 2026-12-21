@@ -3,7 +3,8 @@
 * Connector
   * 1 stk  2 pin for 12V power
     * Mouser No: 571-1546218-2
-    * Footprint Mouser: LIB_1546218-2.zip
+    * 3DModel Mouser: LIB_1546218-2.zip
+    * Datasheet: [1546218-2 Datasheet (PDF)](https://www.mouser.dk/datasheet/3/80/49/ENG_CD_1546218_A2.pdf)
   * 1 stk  6 pin for programering
     * Footprint: Molex_KK-254_AE-6410-06A_1x06_P2.54mm_Vertical
     * Footprint Mouser: LIB_22-27-2061.zip

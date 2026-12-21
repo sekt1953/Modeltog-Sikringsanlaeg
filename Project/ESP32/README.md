@@ -16,6 +16,7 @@
       * [3Dmodel](./Libraries/3Dmodel/)
       * [footprint](./Libraries/footprint/)
       * [symbols](./Libraries/symbols/)
+    * [Datasheet]()
 * []()
 * []()
 * []()
