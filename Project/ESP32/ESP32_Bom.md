@@ -2,11 +2,33 @@
 
 * Connector
   * 1 stk  2 pin for 12V power
+    * Mouser No: 571-1546218-2
+    * Footprint Mouser: LIB_1546218-2.zip
   * 1 stk  6 pin for programering
+    * Footprint: Molex_KK-254_AE-6410-06A_1x06_P2.54mm_Vertical
+    * Footprint Mouser: LIB_22-27-2061.zip
+    * Mouser No: 538-22-27-2061
+    * Datasheet: [22-27-2061 Datasheet](https://www.molex.com/en-us/products/part-detail/22272061?display=pdf&utm_source=M2X&utm_medium=api&utm_campaign=api&utm_id=M2X_API?utm_source=M2X&utm_medium=api&utm_campaign=api&utm_id=M2X_API)
+    * Description: Headers & Wire Housings KK 254 Header, Vert., Square Pin, Friction Lock, 6 Pos., 7.5mm Mating Pin Lg., 3.56mm Tail Lg., 2.54 m Matte Tin (Sn) Pltg
   * 1 stk 10 pin for udvidelse monduler
+    * Footprint: IDC-Header_2x5_P2.54mm_Vertical_SMD
+    * Mouser No: 649-72454-010VLF
+    * Datasheet: [https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/72454.pdf](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/72454.pdf)
   * 4 stk  8 pin for sporbesat sensor
+    * Footprint: LIB_1780837.zip
+    * Mouser No: 651-1780837
+    * Description: Fixed Terminal Blocks FFKDSA1/H-2.54- 8
+    * Datasheet: [1780837 Datasheet (PDF)](https://www.mouser.dk/datasheet/3/507/9/phoenix_contact_1780837_en.pdf)
   * 4 stk  5 pin for sporskifte styring
+    * Footprint: LIB_1700198.zip
+    * Mouser No: 651-1700198
+    * Datasheet: [1700198 Datasheet (PDF)](https://www.mouser.dk/datasheet/3/507/9/phoenix_contact_1700198_en.pdf)
+    * Datasheet: [1700198 Datasheet (PDF)](https://www.mouser.dk/datasheet/3/507/9/phoenix_contact_1700198_en.pdf)
   * 2 stk 10 pin for signaler
+    * Footprint: LIB_1789333.zip
+    * Mouser No: 651-1789333
+    * Description: Fixed Terminal Blocks FFKDSA1/H-2.54-10
+    * Datasheet: [1789333 Datasheet (PDF)](https://www.mouser.dk/datasheet/3/507/8/phoenix_contact_1789333_en.pdf)
 * IC's
   * 1 stk ESP32-S3 Wroom-1U N16R8
   * 1 stk Mini 560 Pro 3V3
@@ -24,3 +46,6 @@
     * Package/Case:	D2PAK-3 (TO-263-3)
 * PCB Modules
   * 2 stk TB6612FNG-177
+
+
+Datasheet: 

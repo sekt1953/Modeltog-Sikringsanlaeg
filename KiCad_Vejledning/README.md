@@ -26,6 +26,10 @@
     * PCBWay_4Lag
   * En vigtig tommelfingerregel ved 4-lags print
     * På 4-lags print hos f.eks. JLCPCB er de indre kobberlag (In1.Cu og In2.Cu) ofte kun 0,5 oz (17,5 µm) – altså halvt så tykke som de ydre lag. Hvis du trækker en Power-bane på 0.50 mm på et indre lag i stedet for et ydre lag, bør du derfor regne med ca. det halve i strømkapacitet (ca. 0,6 A – 0,8 A) – eller bruge et helt kobberplan (zone) på det indre lag i stedet for en enkelt bane.
+  * Drawing Sheet Settings (mangler)
+    * f.eks.: 
+      * default.kicad_wks
+      * OMJK_Banesikring.kicad_wks
   * Script:
     * [Her er script til oprettelse af filen: opret_alle_kicad_skabeloner.sh ](./automatiserede_script_kicad_skabeloner.md)
     * For at hente scriptet klik [opret_alle_kicad_skabeloner.sh](./opret_alle_kicad_skabeloner.sh)
