@@ -3,4 +3,5 @@
   (lib (name "OMJK_Connector")(type "KiCad")(uri "${KIPRJMOD}/Libraries/footprint/Connector.pretty")(options "")(descr ""))
   (lib (name "OMJK_ICs")(type "KiCad")(uri "${KIPRJMOD}/Libraries/footprint/ICs.pretty")(options "")(descr ""))
   (lib (name "OMJK_Modules")(type "KiCad")(uri "${KIPRJMOD}/Libraries/footprint/Modules.pretty")(options "")(descr ""))
+  (lib (name "OMJK_Semiconductor")(type "KiCad")(uri "${KIPRJMOD}/Libraries/footprint/Semiconductor.pretty")(options "")(descr ""))
 )

@@ -65,8 +65,10 @@
     * Vgss: +-20V
     * Package/Case:	D2PAK-3 (TO-263-3)
   * 1 stk DMP3099LQ-13
-    * footprint: 
     * Mouser No: 621-DMP3099LQ-13
+    * symbol: DMP3099LQ-13.kicad_sym
+    * footprint: SOT96P240X110-3N.kicad_mod
+    * 3Dmodel; DMP3099LQ-13.stp
     * Description: MOSFETs MOSFET BVDSS: 25V-30V
     * Datasheet: [DMP3099LQ-13 Datasheet (PDF)](https://4donline.ihs.com/images/VipMasterIC/IC/DIOD/DIOD-S-A0004873063/DIOD-S-A0004887957-1.pdf?hkey=CECEF36DEECDED6468708AAF2E19C0C6)
 * PCB Modules
