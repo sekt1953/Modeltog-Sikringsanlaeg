@@ -32,10 +32,25 @@
     * Datasheet: [1789333 Datasheet (PDF)](https://www.mouser.dk/datasheet/3/507/8/phoenix_contact_1789333_en.pdf)
 * IC's
   * 1 stk ESP32-S3 Wroom-1U N16R8
+    * Footprint: ESP32-S3_WROOM-1_N16R8.kicad_mod
+    * symbol: ESP32-S3_WROOM-1_N16R8.kicad_sym
+    * 3Dmodel: ESP32-S3-WROOM-1-N16R8.stp
   * 1 stk Mini 560 Pro 3V3
+    * Footprint: 
+    * symbol: Mini560Pro.kicad_sym
+    * 3Dmodel: 
   * 2 stk MCP23017 T-E/SO
+    * Footprint: SOIC127P1030X265-28N.kicad_mod
+    * symbol: MCP23017T-E_SO.kicad_sym
+    * 3Dmodel: MCP23017T-E_SO.stp
   * 1 stk PCA9685PW/Q900, 118
+    * Footprint: SOP65P640X110-28N.kicad_mod
+    * symbol: PCA9685PW_Q900_118.kicad_sym
+    * 3Dmodel: PCA9685PW_Q900,118.stp
   * 1 stk TBD62183AFNG,EL
+    * Footprint: SOIC127P1032X285-18N.kicad_mod
+    * symbol: TBD62083AFWG_EL.kicad_sym
+    * 3Dmodel: TBD62083AFWG,EL.stp
 * Modstande
 * Kondensator
   * 1 stk SND 25V 22µF 10% Tantalum
