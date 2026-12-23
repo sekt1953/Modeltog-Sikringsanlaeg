@@ -664,7 +664,7 @@ template:
             {% endif %}
 ```
 
-***(Genstart Home Assistant eller klik på Udviklerværktøjer → YAML → Skabelonenheder for at aktivere sensoren).***
+*(Genstart Home Assistant eller klik på Udviklerværktøjer → YAML → Skabelonenheder for at aktivere sensoren).*
 
 ### 3. Vis toget på din sporplan (Picture Elements-kort)
 
