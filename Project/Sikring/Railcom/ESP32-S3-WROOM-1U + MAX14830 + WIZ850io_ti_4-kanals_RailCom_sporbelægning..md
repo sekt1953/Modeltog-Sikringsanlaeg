@@ -7,37 +7,38 @@ Projektdokumentation: 4-Kanals RailCom & Sporbelægningsdetektor (LAN)
 Systemet er opdelt i to galvanisk adskilte domæner for at beskytte ESP32-S3 og netværket mod fejlstrømme fra modeljernbanen:
 
 1. DCC-Side (Galvanisk adskilt, GND1 / VCC1 = 5V):
-  * Lokal strømforsyning: Halvbølge-ensrettet via SK13 fra DCC K-ledningen med GND1 låst fast på DCC J-ledningen (centralside), reguleret ned til 5V af en MCP1792 LDO.
-  * Belægningsmåling: Spændingsfaldet over fire 1,5 Ω shunts driver en 4-kanals AC-optokobler (ILQ621GB-X017T).
-  * RailCom-detektering: Under DCC-cutouttet forstærkes RailCom-strømpulsen (~45 mV over 1,5 Ω) af en LM339 komparator (med 15 mV tærskel-offset) og sendes gennem en 4-kanals digital isolator (ISO7740FDBQR) ved 250.000 baud.
+   * Lokal strømforsyning: Halvbølge-ensrettet via SK13 fra DCC K-ledningen med GND1 låst fast på DCC J-ledningen (centralside), reguleret ned til 5V af en MCP1792 LDO.
+   * Belægningsmåling: Spændingsfaldet over fire 1,5 Ω shunts driver en 4-kanals AC-optokobler (ILQ621GB-X017T).
+   * RailCom-detektering: Under DCC-cutouttet forstærkes RailCom-strømpulsen (~45 mV over 1,5 Ω) af en LM339 komparator (med 15 mV tærskel-offset) og sendes gennem en 4-kanals digital isolator (ISO7740FDBQR) ved 250.000 baud.
 2. Controller-Side (GND2 / 3.3V):
-  * MAX14830ETM+ (SPI2): Modtager de 4 samtidige 250 kbps UART-strømme i hver sin 128-byte RX FIFO-buffer (klokket af et 4,000 MHz krystal for 0,00 % baudrate-fejl) og giver samlet besked til ESP32-S3 via én hardware-interrupt pin (IRQ).
-  * WIZ850io (SPI3): Leverer kablet Ethernet (W5500) til Home Assistant uden Wi-Fi-udfald.
-  * ESP32-S3-WROOM-1U (ESP-IDF): Kører ren ESP-IDF i ESPHome, dekoder de 3-bytes lange RailCom-adresser (ID=1 og ID=2 iht. RCN-217) og låser adressen til den analoge belægningssensor.
+   * MAX14830ETM+ (SPI2): Modtager de 4 samtidige 250 kbps UART-strømme i hver sin 128-byte RX FIFO-buffer (klokket af et 4,000 MHz krystal for 0,00 % baudrate-fejl) og giver samlet besked til ESP32-S3 via én hardware-interrupt pin (IRQ).
+   * WIZ850io (SPI3): Leverer kablet Ethernet (W5500) til Home Assistant uden Wi-Fi-udfald.
+   * ESP32-S3-WROOM-1U (ESP-IDF): Kører ren ESP-IDF i ESPHome, dekoder de 3-bytes lange RailCom-adresser (ID=1 og ID=2 iht. RCN-217) og låser adressen til den analoge belægningssensor.
 
-2. Samlet Pinout-tabel (ESP32-S3-WROOM-1U)
+3. Samlet Pinout-tabel (ESP32-S3-WROOM-1U)
 
-ESP32-S3 Pin	Funktion	Forbundet til	Note
-GPIO 4	Belægning Spor 1	ILQ621GB Collector 1	Intern pull-up + 100 nF til GND2
-GPIO 5	Belægning Spor 2	ILQ621GB Collector 2	Intern pull-up + 100 nF til GND2
-GPIO 6	Belægning Spor 3	ILQ621GB Collector 3	Intern pull-up + 100 nF til GND2
-GPIO 7	Belægning Spor 4	ILQ621GB Collector 4	Intern pull-up + 100 nF til GND2
-GPIO 10	MAX_CS	MAX14830 Pin 5 (CS/A0)	SPI2 Chip Select
-GPIO 11	SPI2_MOSI	MAX14830 Pin 6 (MOSI/A1)	SPI2 Data In
-GPIO 12	SPI2_CLK	MAX14830 Pin 4 (SCLK/SCL)	SPI2 Clock (8 MHz)
-GPIO 13	SPI2_MISO	MAX14830 Pin 3 (MISO/SDA)	SPI2 Data Out
-GPIO 14	MAX_INT	MAX14830 Pin 7 (IRQ)	Hardware Interrupt (10 kΩ pull-up til 3.3V)
-GPIO 21	MAX_RST	MAX14830 Pin 8 (RST)	Hardware Reset (10 kΩ pull-up til 3.3V)
-GPIO 38	SPI3_CLK	WIZ850io SCLK	SPI3 Ethernet Clock (20 MHz)
-GPIO 39	SPI3_MOSI	WIZ850io MOSI	SPI3 Ethernet Data In
-GPIO 40	SPI3_MISO	WIZ850io MISO	SPI3 Ethernet Data Out
-GPIO 41	ETH_CS	WIZ850io SCSn	SPI3 Ethernet Chip Select
-GPIO 42	ETH_INT	WIZ850io INTn	Ethernet Interrupt
-GPIO 2	ETH_RST	WIZ850io RSTn	Ethernet Reset
+|ESP32-S3 Pin|Funktion|Forbundet til|Note|
+|:---|:---|:---|:---|
+|GPIO 4|Belægning Spor 1|ILQ621GB Collector 1|Intern pull-up + 100 nF til GND2|
+|GPIO 5|Belægning Spor 2|ILQ621GB Collector 2|Intern pull-up + 100 nF til GND2|
+|GPIO 6|Belægning Spor 3|ILQ621GB Collector 3|Intern pull-up + 100 nF til GND2
+|GPIO 7|Belægning Spor 4|ILQ621GB Collector 4|Intern pull-up + 100 nF til GND2
+|GPIO 10|MAX_CS|MAX14830 Pin 5 (CS/A0)|SPI2 Chip Select|
+|GPIO 11|SPI2_MOSI|MAX14830 Pin 6 (MOSI/A1)|SPI2 Data In|
+|GPIO 12|SPI2_CLK|MAX14830 Pin 4 (SCLK/SCL)|SPI2 Clock (8 MHz)|
+|GPIO 13|SPI2_MISO|MAX14830 Pin 3 (MISO/SDA)|SPI2 Data Out|
+|GPIO 14|MAX_INT|MAX14830 Pin 7 (IRQ)|Hardware Interrupt (10 kΩ pull-up til 3.3V)|
+|GPIO 21|MAX_RST|MAX14830 Pin 8 (RST)|Hardware Reset (10 kΩ pull-up til 3.3V)|
+|GPIO 38|SPI3|CLK|WIZ850io SCLK|SPI3 Ethernet Clock (20 MHz)|
+|GPIO 39|SPI3|MOSI|WIZ850io MOSI|SPI3 Ethernet Data In|
+|GPIO 40|SPI3|MISO|WIZ850io MISO|SPI3 Ethernet Data Out|
+|GPIO 41|ETH_CS|WIZ850io SCSn|SPI3 Ethernet Chip Select|
+|GPIO 42|ETH|INT|WIZ850io INTn|Ethernet Interrupt|
+|GPIO 2|ETH_RST|WIZ850io RSTn|Ethernet Reset|
 
-2. Samlet Pinout-tabel (ESP32-S3-WROOM-1U)Eksportér til Sheets
+4. Samlet Pinout-tabel (ESP32-S3-WROOM-1U)Eksportér til Sheets
 
-3. ESPHome Konfiguration (railcom-s3-lan.yaml)
+5. ESPHome Konfiguration (railcom-s3-lan.yaml)
 
 Læg denne hovedkonfiguration i /config/esphome/railcom-s3-lan.yaml:
 
