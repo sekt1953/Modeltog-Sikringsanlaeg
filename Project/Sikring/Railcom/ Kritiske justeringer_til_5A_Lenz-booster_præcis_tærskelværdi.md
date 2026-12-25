@@ -179,3 +179,68 @@ Du har nu et komplet, fuldt galvanisk adskilt og støjfrit system fra skinne til
 4. MAX14830 (4 MHz krystal) + WIZ850io (W5500) -> ESP32-S3-WROOM-1U: Kører ren ESP-IDF i ESPHome og leverer lange lokomotivadresser og sporbelægning direkte til Home Assistant over kablet LAN.
 
 Skal jeg give dig de sidste opdaterede linjer til __init__.py og max14830_railcom.h, så occupancy_sensor-koblingen compiler med det samme i ESPHome, eller har du alt hvad du skal bruge til at gå i gang med dit PCB-layout?
+
+## jeg skal have 4 stk rx indgange, og en int indgang
+
+Her er det komplette principdiagram tilpasset dit behov med 4 RX-indgange (RX0–RX3) og én samlet interrupt-udgang (IRQ) til ESP32-S3 ved 250.000 baud.
+
+MAX14830 samler automatisk interrupts fra alle fire UART-kanaler på den ene IRQ-pin (Pin 7), så ESP32-S3 kun behøver én enkelt interrupt-indgang til at overvåge alle 4 kanaler.
+
+### Komplet diagram (4x RX + 1x INT + 4 MHz Krystal)
+
+```txt
+   ESP32-S3 (3.3V)                       MAX14830 (48-TQFN)                 Eksterne signaler
+  +---------------+                     +-------------------+
+
+  |           3V3 |----+--------------->| VA / VEXT / VL    |
+  |               |    +---[ 10kΩ ]---->| SPI/I2C (Pin 1)   | (SPI-mode)
+  |               |    +---[ 10kΩ ]---->| LDOEN   (Pin 2)   | (Intern 1.8V LDO)
+  |               |    +---[ 10kΩ ]---->| IRQ     (Pin 7)   | (Pull-up påkrævet)
+  |               |                     |                   |
+  |  GPIO 11 (MOSI)|------------------->| MOSI/A1 (Pin 6)   |
+  |  GPIO 13 (MISO)|<-------------------| MISO/SDA(Pin 3)   |
+  |  GPIO 12 (SCLK)|------------------->| SCLK/SCL(Pin 4)   |
+  |  GPIO 10 (CS)  |------------------->| CS/A0   (Pin 5)   |
+  |               |                     |                   |
+  |  GPIO 14 (INT) |<-------------------| IRQ     (Pin 7)   | (Fælles Interrupt)
+  |  GPIO 21 (RST) |------------------->| RST     (Pin 8)   |
+  |               |                     |                   |
+  |               |       +---[ 4 MHz ]-+-> XIN   (Pin 11)  | (0.00% fejl @ 250k)
+  |               |       +---[Krystal]-+-> XOUT  (Pin 12)  |
+  |               |                     |                   |
+  |               |                     | RX0     (Pin 15)  |<---[ RX Kanal 0 ] (3.3V TTL)
+  |               |                     | RX1     (Pin 29)  |<---[ RX Kanal 1 ] (3.3V TTL)
+  |               |                     | RX2     (Pin 34)  |<---[ RX Kanal 2 ] (3.3V TTL)
+  |               |                     | RX3     (Pin 44)  |<---[ RX Kanal 3 ] (3.3V TTL)
+  |               |                     |                   |
+  |           GND |-------------------->| DGND / AGND / EP  |
+  +---------------+                     +-------------------+
+```
+
+### Vigtige detaljer for de 4 RX-indgange og INT
+
+* Håndtering af ubrugte TX- og CTS-pins. Da du kun bruger RX-delen, skal du lade de fire TX0–TX3 udgange stå uforbundne (flydende). De fire CTS0–CTS3 indgange bør derimod trækkes til GND (eller 3.3V via 10 kΩ), så de ikke står og svæver og skaber støj i chippen.
+* Spændingsniveau på RX0–RX3. Når VEXT er forbundet til 3.3V, forventer RX0–RX3 et 3.3V logikniveau (UART TTL). Hvis dine signaler kommer fra RS-485/DMX eller RS-232, skal du sætte en transceiver (f.eks. MAX3485 eller MAX3232) foran hver RX-indgang.
+* Sådan virker den fælles INT (IRQ). IRQ på Pin 7 er active-low (trækkes lav, når der er data) og open-drain, så den skal have en 10 kΩ pull-up modstand til 3.3V. På ESP32-S3 sætter du GPIO 14 til at trigge på FALLING edge.
+* Hurtig aflæsning af hvilken kanal der har data. Når ESP32-S3 får et interrupt på GPIO 14, behøver du ikke gætte hvilken af de 4 RX-kanaler der har modtaget data. Du kan aflæse det globale register GlobalIRQ (adresse 0x1F) – de nederste 4 bits (IRQ0–IRQ3) viser øjeblikkeligt, hvilken UART-kanal der har udløst interruptet.
+
+## der kan ske at alle 4 indgange får data på samme tid, da signalerne kommer fra railcom, jeg vil gerne at esp bliver programeret i esphome, da det skal arbejde sammen med home assistant
+
+Hardwaremæssigt er MAX14830 ideel til samtidige RailCom-signaler på alle 4 kanaler, fordi hver UART-kanal har sin egen uafhængige 128-byte RX FIFO-buffer. Når alle 4 sporaftsnit modtager de korte 2- og 6-bytes RailCom-datagrammer præcis samtidig under DCC-cutouttet, griber MAX14830 alle bytes uden datatab, og ESP32-S3 kan derefter tømme bufferne én efter én over SPI.
+Der er dog en vigtig ting omkring ESPHome, du skal tage højde for i dit design, før du låser dig fast på MAX14830:
+
+### 1. ESPHome understøtter ikke MAX14830 direkte ud af boksen
+
+ESPHome har ikke en indbygget YAML-komponent til MAX14830 (i modsætning til f.eks. WeiKai UART-udvidere som wk2168_spi). For at bruge MAX14830 i ESPHome skal du:
+
+* Skrive en ESPHome External Component i C++ (som nedarver fra spi::SPIDevice), der sætter MAX14830-registrene op ved opstart, lytter på IRQ-pinnen, læser bytes fra de 4 FIFO-buffere og dekoder dine 4-til-8-bit RailCom-bytes.
+* Alternativ uden ekstern chip: En ESP32-S3 har faktisk 3 indbyggede hardware-UART'er (UART0, UART1, UART2) samt en RMT-periferi (8 kanaler), der kan læse 250 kbps UART. Hvis du kun har 4 RailCom-kanaler, kan du evt. overveje at føre de 3 første direkte ind i ESP32-S3's egne hardware-UART'er og den 4. ind på RMT – så slipper du helt for MAX14830 og SPI-driverkode i ESPHome. (Hvis du derimod planlægger at udvide til 8 eller 16 spor senere, er MAX14830 via SPI den helt rigtige vej).
+
+### 2. Sådan spiller RailCom sammen med MAX14830 og ESP32-S3
+
+Når et tog sender RailCom-data i det lille DCC-cutout-vindue (typisk Kanal 1 på 2 bytes og Kanal 2 på 6 bytes ved 250.000 baud), sker følgende:
+
+* Ingen kollision mellem kanaler: De 4 RX-modtagere i MAX14830 arbejder helt parallelt. Alle 4 kanaler lægger deres modtagne bytes i hver deres dedikerede FIFO-kø.
+* Hurtig interrupt-håndtering: Da ESPHome kører en standard loop() på ca. 16 ms (hvilket er langsommere end intervallet mellem DCC-pakker), bør din C++-komponent bruge et rigtigt hardware-interrupt (attachInterrupt) på GPIO 14 (IRQ), så den straks tømmer FIFO-bufferne i MAX14830 og gemmer dekoder-adresserne i hukommelsen, klar til at blive sendt til Home Assistant.
+* 4/8-bit dekodning: Husk at RailCom-bytes er kodet med en særlig 4-til-8 bit tabel (for at sikre DC-balance på skinnerne). MAX14830 modtager de rå 8-bit bytes, så din kode på ESP32-S3 skal slå hver byte op i RailCom-dekodningstabellen og tjekke fejlkoder (ACK/NACK/BUSY), før den opdaterer en text_sensor eller sensor i Home Assistant.
+Vil du holde fast i MAX14830 (f.eks. fordi du skal bruge flere end 4 kanaler senere) og have hjælp til strukturen for en ESPHome External Component, eller vil du se hvordan du kan bruge ESP32-S3's indbyggede UART'er direkte i ESPHome?
