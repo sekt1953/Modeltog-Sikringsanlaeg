@@ -257,16 +257,16 @@ Så passer hver eneste pin og linje kode 100 % sammen med RP2040-Zero (USB-C) og
 
 ### 1. Pinout-tjek på ESP32-WROOM-32 (esp32dev)
 
-• WIZ850io (W5500 Ethernet via SPI):
-  • CLK: GPIO 18
-  • MOSI: GPIO 23
-  • MISO: GPIO 19
-  • CS: GPIO 5
-  • INT: GPIO 4
-  • RST: GPIO 15 (eller GPIO 25)
-• I²C-bus til RP2040-Zero (0x30) og evt. OLED-display (0x3C):
-  • SDA: GPIO 21
-  • SCL: GPIO 22
+* WIZ850io (W5500 Ethernet via SPI):
+  * CLK: GPIO 18
+  * MOSI: GPIO 23
+  * MISO: GPIO 19
+  * CS: GPIO 5
+  * INT: GPIO 4
+  * RST: GPIO 15 (eller GPIO 25)
+* I²C-bus til RP2040-Zero (0x30) og evt. OLED-display (0x3C):
+  * SDA: GPIO 21
+  * SCL: GPIO 22
 
 ### 2. Komplet ESPHome YAML-fil (station-1.yaml)
 
@@ -484,3 +484,38 @@ interval:
 
 Så har du nu både RP2040-Zero-koden og ESP32-WROOM-32 ESPHome-koden 100 % synkroniseret og klar til brug! Sig endelig til, hvis du skal have hjælp til at lægge OLED-displayet (0x3C) ind i den samme YAML-fil eller når du går i gang med KiCad-layoutet.
 AI-svar kan indeholde fejl. Få flere oplysninger
+
+## Programerinf af RP2040-Zero
+
+Ja – i PlatformIO skal du blot bruge Earle Philhowers arduino-pico-kerne i din platformio.ini, så virker SerialPIO (de 8 PIO-UART'er) og Wire (I²C-slave) direkte ud af boksen.
+Standard-platformen i PlatformIO (raspberrypi) bruger den gamle Arduino Mbed-kerne, som ikke har SerialPIO. Ved at pege platform direkte på maxgerhardt/platform-raspberrypi + board_build.core = earlephilhower, får du hele arduino-pico-pakken helt automatisk.
+
+### 1. Komplet platformio.ini til Waveshare RP2040-Zero
+
+```ini
+[env:waveshare_rp2040_zero]
+platform = https://github.com
+board = waveshare_rp2040_zero
+framework = arduino
+board_build.core = earlephilhower
+
+; Upload via USB (efter første gang med BOOT-knappen nede kan den uploade automatisk)
+upload_protocol = picotool
+
+; Valgfrit: Serial monitor hvis du vil debugge via USB-C
+monitor_speed = 115200
+```
+
+
+### 2. Sådan opretter og flasher du projektet første gang
+
+1. Opret projektet i PlatformIO: Vælg et vilkårligt RP2040-board (f.eks. Raspberry Pi Pico), og erstat derefter hele indholdet i filen platformio.ini med teksten ovenfor. PlatformIO henter selv earlephilhower-kernen og picotool ved første build.
+2. Indsæt koden: Læg vores RP2040-Zero-kode ind i src/main.cpp.
+3. Første upload (med BOOT-knappen):
+   * Hold den lille BOOT-knap nede på din RP2040-Zero, mens du sætter USB-C-kablet i computeren (så dukker den op som et USB-drev RPI-RP2).
+   * Tryk på Upload (→) i PlatformIO.
+   * (Alle efterfølgende gange behøver du ikke røre BOOT-knappen – PlatformIO sender automatisk et USB-reset og flasher ny kode).
+
+*(Husk blot: Hvis du har loddet RP2040-Zero i en sokkel eller på et print med 3.3V fra Mini560 Pro, så træk den enten ud af soklen eller sluk for 12V / 3.3V-forsyningen, før du sætter USB-C-kablet i computeren).*
+
+Kører PlatformIO-kompileringen glat igennem på din RP2040-Zero, eller får du brug for et par debug-linjer over USB-serial til at se de indkomne RailCom-bytes under test?
