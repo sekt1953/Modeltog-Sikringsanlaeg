@@ -55,6 +55,11 @@
     * footprint: SOIC127P1032X285-18N.kicad_mod
     * symbol: TBD62083AFWG_EL.kicad_sym
     * 3Dmodel: TBD62083AFWG,EL.stp
+  * 1 stk LM339DT
+    * footprint: OMJK_ICs:SOIC127P600X175-14N
+    * symbol: OMJK_ICs:LM339.kicad_sym
+    * 3Dmodel: OMJK_ICs:LM339DT.stp
+    * Description:
 * Modstande
 * Kondensator
   * 1 stk SND 25V 22µF 10% Tantalum
@@ -69,8 +74,31 @@
     * symbol: DMP3099LQ-13.kicad_sym
     * footprint: SOT96P240X110-3N.kicad_mod
     * 3Dmodel; DMP3099LQ-13.stp
-    * Description: MOSFETs MOSFET BVDSS: 25V-30V
+    * Description: P-MOSFETs MOSFET BVDSS: 25V-30V
     * Datasheet: [DMP3099LQ-13 Datasheet (PDF)](https://4donline.ihs.com/images/VipMasterIC/IC/DIOD/DIOD-S-A0004873063/DIOD-S-A0004887957-1.pdf?hkey=CECEF36DEECDED6468708AAF2E19C0C6)
+* Regulator
+  * 1 stk MCP1792T-5002H
+    * Mouser No: 579-MCP1792T-5002HDB
+    * symbol: MCP1792T-5002H_DB.kicad_sym
+    * footprint: SOT230P700X180-4N.kicad_mod
+    * 3Dmodel; MCP1792T-5002H_DB.stp
+    * Description: LDO Voltage Regulators High input voltage regulator 5.0 V 3Ld SOT-223 TR
+    * Datasheet: [MCP1792T-5002H/DB Datasheet (PDF)](https://www.mouser.dk/datasheet/3/282/1/MCP1792_Family_Data_Sheet_DS20006229D.pdf)
+* OPTO
+  * 1 stk Vishay ILQ621GB-X017T
+    * Mouser No: 782-ILQ621GB-X017T
+    * symbol: ILQ621GB-X017T.kicad_sym
+    * footprint: SOP254P1030X470-16N.kicad_mod
+    * 3Dmodel; ILQ621GB-X017T.stp
+    * Description: Transistor Output Optocouplers Phototransistor Out Quad CTR > 100%
+    * Datasheet: [ILQ621GB-X017T Datasheet](https://www.vishay.com/doc?83654)
+  * 1 stk ISO7740FDBQR
+    * Mouser No: 595-ISO7740FDBQR
+    * symbol: ISO7740FDBQR.kicad_sym
+    * footprint: SOP64P600X175-16N.kicad_mod
+    * 3Dmodel; ISO7740FDBQR.stp
+    * Description: Digital Isolators High-Speed Low-Power Robust EMC A 595-IS A 595-ISO7740FDBQ
+    * Datasheet: [ISO7740FDBQR Datasheet](https://www.ti.com/lit/gpn/iso7740)
 * PCB Modules
   * 2 stk TB6612FNG-177
   * 1 stk WIZ850io
@@ -78,5 +106,14 @@
     * footprint: WIZ850IO.kicad_mod
     * 3Dmodel; WIZ850IO.step
     * Description: 
+* demo
+  * demo
+    * Mouser No:
+    * symbol:
+    * footprint: 
+    * 3Dmodel; 
+    * Description: 
+    * Datasheet: []()
+
 
 Datasheet: 

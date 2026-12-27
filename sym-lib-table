@@ -1,0 +1,12 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Connector")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Connector.kicad_symdir")(options "")(descr ""))
+  (lib (name "ICs")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/ICs.kicad_symdir")(options "")(descr ""))
+  (lib (name "Isolator")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Isolator.kicad_symdir")(options "")(descr ""))
+  (lib (name "Kondensator")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Kondensator.kicad_symdir")(options "")(descr ""))
+  (lib (name "Modstande")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Modstande.kicad_symdir")(options "")(descr ""))
+  (lib (name "Modules")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Modules.kicad_symdir")(options "")(descr ""))
+  (lib (name "Mosfet")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Mosfet.kicad_symdir")(options "")(descr ""))
+  (lib (name "Regulator")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Regulator.kicad_symdir")(options "")(descr ""))
+  (lib (name "Transistor_Array")(type "KiCad")(uri "${KIPRJMOD}/Project/ESP32/Libraries/symbols/Transistor_Array.kicad_symdir")(options "")(descr ""))
+)

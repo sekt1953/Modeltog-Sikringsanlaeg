@@ -244,3 +244,6 @@ Når et tog sender RailCom-data i det lille DCC-cutout-vindue (typisk Kanal 1 p�
 * Hurtig interrupt-håndtering: Da ESPHome kører en standard loop() på ca. 16 ms (hvilket er langsommere end intervallet mellem DCC-pakker), bør din C++-komponent bruge et rigtigt hardware-interrupt (attachInterrupt) på GPIO 14 (IRQ), så den straks tømmer FIFO-bufferne i MAX14830 og gemmer dekoder-adresserne i hukommelsen, klar til at blive sendt til Home Assistant.
 * 4/8-bit dekodning: Husk at RailCom-bytes er kodet med en særlig 4-til-8 bit tabel (for at sikre DC-balance på skinnerne). MAX14830 modtager de rå 8-bit bytes, så din kode på ESP32-S3 skal slå hver byte op i RailCom-dekodningstabellen og tjekke fejlkoder (ACK/NACK/BUSY), før den opdaterer en text_sensor eller sensor i Home Assistant.
 Vil du holde fast i MAX14830 (f.eks. fordi du skal bruge flere end 4 kanaler senere) og have hjælp til strukturen for en ESPHome External Component, eller vil du se hvordan du kan bruge ESP32-S3's indbyggede UART'er direkte i ESPHome?
+
+
+
