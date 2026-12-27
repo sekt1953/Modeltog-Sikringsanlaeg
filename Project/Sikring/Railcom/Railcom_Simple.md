@@ -1,5 +1,7 @@
 # Railcom Simple
 
+## !! [Railcom med RP2040.md](./Railcom_med_RP2040.md) er en del af denne fortælling
+
 ## Diagram for en kanal
 
 ```ascii
