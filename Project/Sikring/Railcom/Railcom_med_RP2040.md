@@ -1,6 +1,6 @@
 # Railcom med RP2040-Zero & ESP32-Wroom-32
 
-## eg med 2 address jumper
+## 2 address jumper
 
 jeg har en rp2040-Zero, så jeg vil bruge den, og min esp vil være en ESP32-Wroom-32, i den første udgave
 

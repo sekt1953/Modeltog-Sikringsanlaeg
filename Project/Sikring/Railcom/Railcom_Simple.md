@@ -152,4 +152,27 @@ Her kobler vi LM393 Del B på præcis samme 1,5 Ω shunt (R1), med en fast spæn
 3. Følsomhed for akselmodstande:
    * Med tærsklen på ~4,5 mV (R10 = 1 MΩ / R11 = 910 Ω) detekterer du pålideligt alle vogne med modstande helt op til ca. 3–4 kΩ (så din 2 kΩ standard har god sikkerhedsmargin, selv hvis 
    skinnerne er lidt snavsede).
-   
+ 
+## Trimpot i stedet for R11
+
+i del 3 tror jeg at jeg her på test printet vil erstatte R11 med et multiturn potmeter 1K og en modstand 300R
+
+Det er en rigtig god idé til testprintet – et 1 kΩ multiturn-potentiometer i serie med 300 Ω giver dig et helt perfekt og finkornet justeringsområde lige omkring de 910 Ω, vi regnede os frem til!
+
+Hvad det præcist giver dig i spænding og følsomhed
+
+Med R10 = 1 MΩ foroven (fra +5V_DCC) og 300 Ω + 1 kΩ trimmer forneden (mod GND_DCC):
+
+|Potmeter-indstilling|Samlet modstand mod GND|Tærskelspænding (Pin 5)|Svarer til strøm over 1,5 Ω|Maks. akselmodstand (ved 15V DCC)|
+|:---|:---|:---|:---|:---|
+|Helt i bund (0 Ω)|300 Ω|~1,5 mV|~1,0 mA|~15 kΩ (meget følsom)
+|Midtpunkt (610 Ω)|910 Ω|~4,5 mV|~3,0 mA|~5 kΩ (dit udgangspunkt)
+|Helt i top (1000 Ω)|1.300 Ω|~6,5 mV|~4,3 mA|~3,5 kΩ (høj støjmargin)|
+
+### 3 praktiske tips til KiCad og opsætning
+
+* Sæt et testpunkt på LM393 Pin 5 (TP_REF): Så kan du måle tærskelspændingen direkte med dit multimeter eller oscilloskop, mens du drejer på multiturn-trimmeren (f.eks. starte med at skrue den til præcis 4,5 mV).
+* THT multiturn-trimmer (f.eks. Bourns 3296W eller 3266W): Selvom resten af printet er SMD, er en klassisk blå THT top-justerbar multiturn-trimmer meget nemmere og mere robust at dreje på med en lille skruetrækker under test end en lille SMD-trimmer – og den har standard footprint i KiCad (Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical).
+* Forbind ben 2 (wiper) og ben 3 sammen: I KiCad kobler du wiper-benet sammen med det ene yderben mod 300 Ω-modstanden (reostat-kobling), så selv hvis slæberen skulle miste kontakten et splitsekund, bliver modstanden aldrig uendelig.
+
+Når du har fundet den ideelle tærskelspænding på testprintet, kan du bare aflæse den samlede modstand med dit multimeter og sætte én fast 0805 SMD-modstand ind på dine endelige stationskort! Har du brug for hjælp til footprints eller pinouts i KiCad før du går i gang med layoutet?
