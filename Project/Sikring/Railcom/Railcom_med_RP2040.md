@@ -485,7 +485,7 @@ interval:
 Så har du nu både RP2040-Zero-koden og ESP32-WROOM-32 ESPHome-koden 100 % synkroniseret og klar til brug! Sig endelig til, hvis du skal have hjælp til at lægge OLED-displayet (0x3C) ind i den samme YAML-fil eller når du går i gang med KiCad-layoutet.
 AI-svar kan indeholde fejl. Få flere oplysninger
 
-## Programerinf af RP2040-Zero
+## Programeringen af RP2040-Zero
 
 Ja – i PlatformIO skal du blot bruge Earle Philhowers arduino-pico-kerne i din platformio.ini, så virker SerialPIO (de 8 PIO-UART'er) og Wire (I²C-slave) direkte ud af boksen.
 Standard-platformen i PlatformIO (raspberrypi) bruger den gamle Arduino Mbed-kerne, som ikke har SerialPIO. Ved at pege platform direkte på maxgerhardt/platform-raspberrypi + board_build.core = earlephilhower, får du hele arduino-pico-pakken helt automatisk.
