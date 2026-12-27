@@ -506,7 +506,6 @@ upload_protocol = picotool
 monitor_speed = 115200
 ```
 
-
 ### 2. Sådan opretter og flasher du projektet første gang
 
 1. Opret projektet i PlatformIO: Vælg et vilkårligt RP2040-board (f.eks. Raspberry Pi Pico), og erstat derefter hele indholdet i filen platformio.ini med teksten ovenfor. PlatformIO henter selv earlephilhower-kernen og picotool ved første build.
