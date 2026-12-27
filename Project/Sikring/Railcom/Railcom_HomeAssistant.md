@@ -177,5 +177,134 @@ Hvorfor dette er så rart i en klub
 
 Nu har du hele kæden samlet fra skinne og 19 V DCC → RP2040-Zero → ESP32 + Ethernet → Home Assistant makro & OLED-display – vil du også have et hurtigt CV-snydeark til klubbens servicebord (til opsætning af CV17/18/28/29 på dekoderne), eller er du klar til at gå i værkstedet?
 
+## Kan dette "station_1_spor_1" laves til en substitute i home assistant
+
+
+Ja, i Home Assistant kan du slippe for at gentage "station_1_spor_1" ved at samle logikken i din Jinja2-makro (custom_templates/tognavn.jinja) eller bruge YAML-anchors (& / *) i din templates.yaml – mens den ægte ${substitutions}-funktion findes i ESPHome.
+Når du har 10 stationer og op mod 400 strømafsnit, er det klart smartest at udvide din tognavn.jinja-makro, så du kun giver den stationsnummeret og spornummeret (f.eks. {{ spor_visning(1, 1) }}) – så samler den selv begge entity-navne automatisk!
+
+1. Den smarteste løsning: Lad makroen bygge station_X_spor_Y selv (custom_templates/tognavn.jinja)
+
+Opdater din /config/custom_templates/tognavn.jinja med en ekstra makro spor_visning(station, spor):
+
+```jinja
+{% macro tog_navn(loko_nr) -%}
+  {% set nr = loko_nr | int(0) %}
+  {% set saernavne = {
+    1101: 'MY 1101 (Museumstog)',
+    1029: 'MX 1029'
+  } %}
+
+  {% if nr <= 0 %}
+    Spor frit
+  {% elif nr in saernavne %}
+    {{ saernavne[nr] }}
+  {% elif 1000 <= nr <= 1099 %}
+    MX {{ nr }}
+  {% elif 1100 <= nr <= 1199 %}
+    MY {{ nr }}
+  {% elif 1400 <= nr <= 1499 %}
+    MZ {{ nr }}
+  {% else %}
+    Loko {{ nr }}
+  {% endif %}
+{%- endmacro %}
+
+{# Ny makro der selv sætter station_X_spor_Y ind #}
+{% macro spor_visning(station, spor) -%}
+  {% set base = 'station_' ~ station ~ '_spor_' ~ spor %}
+  {% set nr = states('sensor.' ~ base ~ '_loko_nr') | int(0) %}
+  {% set optaget = is_state('binary_sensor.' ~ base ~ '_belaegning', 'on') %}
+
+  {% if nr > 0 %}
+    {{ tog_navn(nr) }}
+  {% elif optaget %}
+    Optaget (Ingen RC)
+  {% else %}
+    Spor frit
+  {% endif %}
+{%- endmacro %}
 ```
+
+### 2. Så kort bliver dine Template-sensorer i Home Assistant nu
+
+Når du opretter sensorerne i Home Assistant, behøver du ikke længere skrive lange if/else-blokke eller gentage station_1_spor_1 tre gange pr. spor – du kalder bare spor_visning(1, 1):
+
+```yaml
+template:
+  - sensor:
+      - name: "Remise Spor 1 Visning"
+        unique_id: remise_spor_1_visning
+        state: >
+          {% from 'tognavn.jinja' import spor_visning %}
+          {{ spor_visning(1, 1) }}
+
+      - name: "Remise Spor 2 Visning"
+        unique_id: remise_spor_2_visning
+        state: >
+          {% from 'tognavn.jinja' import spor_visning %}
+          {{ spor_visning(1, 2) }}
 ```
+
+### 3. Og i ESPHome bruger du rigtige substitutions:
+
+På selve ESP32-kortene ude på de 10 stationer har ESPHome indbygget ægte substitutions:, så alle 10 stationsfiler kan dele præcis samme kodeblok:
+
+```yaml
+substitutions:
+  station_nr: "1"
+  enheds_navn: "station-${station_nr}-railcom"
+
+esphome:
+  name: ${enheds_navn}
+  friendly_name: "Station ${station_nr} RailCom & Belægning"
+```
+
+*(Når Home Assistant importerer enheden, bliver sensorernes ID'er automatisk sensor.station_1_railcom_spor_1_loko_nr – og hvis du ændrer ~ '_loko_nr' i makroen ovenfor til ~ '_railcom_spor_' ~ spor ~ '_loko_nr', matcher det 100 % fra dag ét!)*
+
+## Skal jeg også tilpasse det Home Assistant-script fra før, så det på samme måde bare tager station og spor som tal-felter (1 og 1)?
+
+Her er det opdaterede Home Assistant-script, hvor du blot giver station og spor som rene tal (f.eks. 1 og 1), hvorefter scriptet selv henter teksten fra spor_visning(station, spor) og gemmer den i din input_text-variabel.
+
+### 1. Home Assistant Script (scripts.yaml / configuration.yaml)
+
+```yaml
+script:
+  opdater_spor_visning:
+    alias: "Opdater sporvisning ud fra station og spornummer"
+    mode: parallel
+    fields:
+      station:
+        description: "Stationsnummer (f.eks. 1)"
+        example: 1
+      spor:
+        description: "Spornummer (f.eks. 1)"
+        example: 1
+      maal_variabel:
+        description: "input_text variabel der skal modtage teksten"
+        example: "input_text.remise_spor_1_tekst"
+    sequence:
+      - action: input_text.set_value
+        target:
+          entity_id: "{{ maal_variabel }}"
+        data:
+          value: >
+            {% from 'tognavn.jinja' import spor_visning %}
+            {{ spor_visning(station, spor) }}
+```
+
+### 2. Sådan kalder du scriptet fra en automation eller knap
+
+Når du vil kalde scriptet et sted i Home Assistant (f.eks. når et tog kører ind i remisen), sender du bare de to tal med:
+
+```yaml
+action: script.opdater_spor_visning
+data:
+  station: 1
+  spor: 1
+  maal_variabel: input_text.remise_spor_1_tekst
+```
+
+*(Husk også den lille detalje med entity-navnet fra ESPHome: Hvis din ESPHome-enhed hedder station-1-railcom, navngiver Home Assistant automatisk sensorerne som sensor.station_1_railcom_spor_1_loko_nr og binary_sensor.station_1_railcom_spor_1_belaegning – så ret blot linjen {% set base = ... %} i din tognavn.jinja til {% set base = 'station_' ~ station ~ '_railcom_spor_' ~ spor %}, så passer hele kæden sammen uden ekstra rettelser).*
+
+Så er hele Home Assistant-delen også skåret helt ind til benet med genbrugelige makroer og scripts! Sig endelig til, hvis du har brug for mere sparring – enten her i softwaren eller når dine print fra AISLER og RP2040-Zero skal sættes op.
