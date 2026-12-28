@@ -178,3 +178,10 @@ Med R10 = 1 MΩ foroven (fra +5V_DCC) og 300 Ω + 1 kΩ trimmer forneden (mod GN
 * Forbind ben 2 (wiper) og ben 3 sammen: I KiCad kobler du wiper-benet sammen med det ene yderben mod 300 Ω-modstanden (reostat-kobling), så selv hvis slæberen skulle miste kontakten et splitsekund, bliver modstanden aldrig uendelig.
 
 Når du har fundet den ideelle tærskelspænding på testprintet, kan du bare aflæse den samlede modstand med dit multimeter og sætte én fast 0805 SMD-modstand ind på dine endelige stationskort! Har du brug for hjælp til footprints eller pinouts i KiCad før du går i gang med layoutet?
+
+## Lidt video om PCB layout
+
+* [MS_Electronic Videos:](https://www.youtube.com/@MSElectronic.Official)
+  * [Why One Capacitor Isn't Enough?](https://youtu.be/WJD_uhKQjdE "MS_Electronic")
+* [MS_Electronic Shorts:](https://www.youtube.com/@MSElectronic.Official/shorts)
+
