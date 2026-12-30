@@ -1,6 +1,11 @@
 # Railcom Simple
 
-## !! [Railcom med RP2040.md](./Railcom_med_RP2040.md) er en del af denne fortælling
+## Læs også disse
+
+1. [Railcom_Simple](./Railcom_Simple.md) 
+2. [Railcom med RP2040.md](./Railcom_med_RP2040.md) er en del af denne fortælling
+3. [Railcom template for home assistant](./Railcom_HomeAssistant.md)
+4. [Railcom beregninger](./Railcom_beregninger.md)
 
 ## Diagram for en kanal
 

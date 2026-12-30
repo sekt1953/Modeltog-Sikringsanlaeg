@@ -4817,7 +4817,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "OMJK_ICs:SOIC127P600X175-14N"
 			(at 289.56 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -4935,7 +4935,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "OMJK_ICs:SOIC127P600X175-14N"
 			(at 317.5 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -5129,7 +5129,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "OMJK_ICs:SOIC127P600X175-14N"
 			(at 293.37 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -7039,7 +7039,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "OMJK_ICs:SOIC127P600X175-14N"
 			(at 292.1 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7480,7 +7480,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "OMJK_ICs:SOIC127P600X175-14N"
 			(at 287.02 88.9 0)
 			(hide yes)
 			(show_name no)
