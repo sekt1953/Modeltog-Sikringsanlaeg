@@ -11,3 +11,4 @@ Dette oplæg kan håndterer 8 spor isolationer, sender besat meddelse til Home A
   * Diagram og functions beskrivelse: [Railcom Simple](./Railcom_Simple.md)
   * Kode for RP2040 & ESP32 og programerings vejledning for RP2040 via platformio: [Railcom_med_RP2040](./Railcom_med_RP2040.md)
   * Forslag til Home Assistant delen: [Railcom template for home assistant](./Railcom_HomeAssistant.md)
+  * Lidt om beregninger af værdier [Railcom_beregninger.md](./Railcom_beregninger.md)
