@@ -241,3 +241,28 @@ Her er den præcise opbygning til én kanal med en LM393 (eller en halv LM339), 
    * + indgang: Forbindes til skinne-siden af 1,5 Ω modstanden gennem et RC-led: 10 kΩ i serie og 100 nF (eller 220 nF) ned til GND.
    * Hvorfor det virker så godt: Kondensatoren oplades i den halvperiode, hvor strømmen løber den rigtige vej gennem 1,5 Ω modstanden, og holder spændingen oppe over 7,3 mV i den modsatte halvperiode (samt under det korte RailCom-cutout og ved kortvarigt snavs på skinnerne). Dermed får du en helt rolig, flimmerfri sporbesat-melding uden at miste følsomhed.
    * Udgang: Til katoden på en standard optokobler (f.eks. PC817 / LTV-817) med 1 kΩ fra anode til +5 V.
+
+## hvis jeg kun bruger 2 dioder i antiparalel i stedet for 4 dioder over de 1,5 R, hvad vil det ændre
+
+Med 2 dioder i antiparallel i stedet for 4 (altså 1 diode i hver retning i stedet for 2 i serie i hver retning) begrænses spændingsfaldet over din 1,5 Ω modstand til ca. ±0,7 V i stedet for ±1,4 V – hvilket faktisk kun er en fordel for både dig og dine tog.
+Der er ingen grund til at bruge 4 dioder (to i serie i hver retning), når du allerede måler med en følsom komparator som LM393/LM339. Her er præcis hvad forskellen gør i praksis:
+
+### 1. Halvt så stort spændingstab til togene (0,7 V mod 1,4 V)
+
+* Ved 2 dioder (1+1 antiparallel): Dioden åbner ved ca. 0,7 V (svarende til en togstrøm på ca. $0,7\text{ V} / 1,5\text{ }\Omega \approx 470\text{ mA}$. Kører du med flere lokomotiver eller lange oplyste tog i blokken, taber toget kun 0,7 V i stedet for 1,4 V – præcis det samme som i en standard Lenz LB101 sporbesatmelder.
+* Ved 4 dioder (2+2 i serie antiparallel): Man brugte typisk 4 dioder i gamle dage, hvor man ikke havde en komparator, men drev optokoblerens LED direkte ud fra spændingsfaldet over dioderne (fordi en optokobler-LED kræver ca. 1,2–1,4 V for at lyse). Når du bruger en LM393/LM339, har du slet ikke brug for 1,4 V – dine 7,3 mV tærskel er rigeligt.
+
+### 2. Bedre beskyttelse og mindre varme i 1,5 Ω modstanden
+
+* Mindre varme i modstanden: Ved 0,7 V begrænsning afsætter din 1,5 Ω modstand maksimalt $P = \frac{0,7^2}{1,5} = \mathbf{0,33\text{ W}}$
+ (selv ved fuld kortslutning på skinnerne, hvor dioden tager resten af strømmen). Hvis du brugte 4 dioder (1,4 V), ville modstanden afsætte fire gange så meget varme: $\frac{1,4^2}{1,5} = \mathbf{1,3\text{ W}}$.
+* Sikrere for LM393/LM339: LM393/LM339 må maksimalt få -0,3 V negativ spænding på sine indgange i forhold til sin egen GND. Med én diode i modsat retning begrænses den negative spids til ca. -0,7 V, og sammen med din 1 kΩ (RailCom) og 10 kΩ (sporbesat) seriemodstand ind til benene på LM393/LM339 begrænses strømmen ind i IC'ens interne beskyttelsesdioder til under 0,5 mA – hvilket er 100 % ufarligt for chippen. (Ved 4 dioder ville spidsen være -1,4 V, hvilket belaster indgangen dobbelt så meget).
+
+### 3. Ingen påvirkning af RailCom eller 2 kΩ modstandsaksler
+
+* Både dit RailCom-signal (ca. 35–45 mV) og din 2 kΩ modstandsaksel (ca. 11–13 mV) ligger langt under 0,7 V. Dioderne er derfor fuldstændig lukkede og "usynlige" ved disse små signaler, uanset om du bruger 2 eller 4 dioder.
+* Husk blot strømstyrken på dioderne: Vælg ensretterdioder på mindst 3 A (f.eks. 1N5401 eller 1N5404), så de kan holde til den fulde kortslutningsstrøm fra din Lenz-booster, indtil boosteren slår fra! (En lille 1 A diode som 1N4004 kan brænde over ved en kortslutning fra en 3–5 A booster).
+Det er en rigtig god forenkling – 2 stk. 1N5401 (3 A) er både billigere, køligere og skåner din LM393/LM339 bedre end 4 dioder.
+Hvis du mangler de sidste brikker til printudlægget, kan vi kigge på:
+Hvordan du laver den flydende 5 V strømforsyning fra boosterens J/K-ledning til LM393 og optokoblerneEn komplet stykliste / pinout-oversigt for en 1- eller 2-kanals blokdetektor
+AI-svar kan indeholde fejl. Få flere oplysninger
