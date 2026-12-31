@@ -176,3 +176,48 @@ Når du har en dedikeret 12 V forsyning til en booster-gruppe på 32 kanaler, bl
 * Færre komponenter: Du sparer brokoblingen på hvert print og nøjes med én 7805 pr. 32-kanals enhed.
 
 Har du tænkt dig at bruge separate 12 V stikprop-forsyninger (én pr. booster), eller vil du gerne høre, hvordan du kan bruge én fælles 12 V forsyning ved hjælp af en lille isoleret DC/DC-konverter (f.eks. en B1205S til ca. 15 kr.)?
+
+## Det bliver nok 8 sensor pr. kort da det passer med at bruge en RP2040 til at læse 250Kb datastrøm fra sensor samt besat på 8 andre indgange og sende de behandlede informationer tilbage til espHome via ESP32-S3
+
+Det lyder som en rigtig stærk og gennemtænkt arkitektur! At lade en RP2040 tage sig af det tidskritiske arbejde (at aflæse den 250 kbit/s RailCom-datastrøm med sine PIO-state machines samtidig med de 8 besat-indgange) og derefter sende færdigbehandlede data videre til ESPHome på en ESP32-S3 er en virkelig elegant opdeling af opgaverne.
+
+Når du bygger det som 8-kanals kort (4 kort pr. booster til dine 32 blokke) med RP2040 ombord, giver det nogle helt klare fordele og et par vigtige designdetaljer omkring strømforsyning og optokoblere:
+
+### 1. Strømforsyning: Brug en isoleret DC/DC-konverter (B1205S) på hvert kort
+
+Da du har "masser af 12 V til rådighed", og du nu bygger modulære kort med 8 kanaler pr. kort, er en lille isoleret DC/DC-konverter (som B1205S-1WR3 eller B1205S-2WR3) den absolut reneste løsning:
+* Hvorfor er den genial her? Du kan føde alle dine 8-kanals kort (på tværs af alle dine boostere!) fra den samme 12 V forsyning.
+* Sådan virker den: B1205S laver 12 V om til 100 % galvanisk adskilt 5 V (isoleret op til 1500 V DC) i et lille 4-bens SIP-hus på størrelse med en fingernegl.
+* Strømregnskab pr. 8-kanals kort:
+	* 4 stk. LM393: ~4 mA
+	* 8 stk. optokoblere (ved 5 mA pr. LED): ~40 mA
+	* Evt. RailCom-komparator på sporsiden: ~10 mA
+	* I alt: ~55 mA på den flydende 5 V side. En 1 W konverter (B1205S-1WR3) kan levere op til 200 mA, så den arbejder helt ubesværet og uden at blive varm.
+(Tip: Husk en lille 100 nF + 10 µF kondensator på både 12 V-indgangen og 5 V-udgangen af B1205S, og eventuelt en 100 Ω modstand som minimumsbelastning, hvis nogle kort står uden optagede spor, så spændingen holdes helt stabil på 5,0 V).
+
+### 2. Vigtigt ved 250 kbit/s datastrøm: Vælg den rigtige optokobler!
+
+Du nævner, at RP2040 skal læse en 250 kbit/s datastrøm (RailCom-data fra Cutout-vinduet). Her skal du være meget opmærksom på valg af optokobler:
+* Standard optokoblere (PC817) er for langsomme: En PC817 har en stigetid/faldetid på ca. 4–18 µs. Ved 250 kbit/s varer hver bit kun 4 µs (1 / 250.000 s). En PC817 vil fuldstændig tvære 250 kbit/s-signalet ud, så RP2040 ikke kan læse det.
+* Brug PC817 til de 8 besat-indgange: Til de langsomme "besat / ikke besat"-signaler er PC817 (eller 2 stk. PC847 med 4 kanaler i én chip) helt perfekt og billig.
+* Brug en højhastigheds-optokobler til 250 kbit/s datastrømmen: Til selve datalinjen (fra sporsidens RailCom-detektor ind til RP2040's UART/PIO-ben) skal du bruge en hurtig digital optokobler – f.eks. 6N137 (10 Mbit/s) eller HCPL-2630 (dual channel, 10 Mbit/s). De leverer et knivskarpt 3,3 V firkantsignal direkte ind i RP2040.
+
+### 3. Spændingsniveauer mod RP2040 (3,3 V logik)
+
+RP2040 tåler som udgangspunkt kun 3,3 V på sine GPIO-ben (ikke 5 V!). Når du kobler optokoblernes udgangsside (transistorsiden) til RP2040, er det super nemt at tilpasse:
+
+* Spor-siden af optokoblerne: Kører på din Flydende +5 V (fra B1205S), så dine LM393'ere har masser af headroom og giver et kraftigt LED-signal.
+* RP2040-siden af optokoblerne: Her forbinder du optokoblernes pull-up modstande til RP2040's egen 3,3 V forsyning (og RP2040's GND til dit 12 V / ESP32-stel). Så er alle indgange på RP2040 100 % sikret mod overspænding.
+
+### Oversigt over dit 8-kanals kort (Blokdiagram)
+
+|Sektion|Spændingsdomæne|Komponenter|Funktion|
+|:---|:---|:---|:---|
+|Strøm (Spor-side)|Flydende 5 V (Ref = J-ledning)|1x B1205S-1WR3|Laver isoleret 5 V ud af din fælles 12 V|
+|Besat-detektion (8x)|Flydende 5 V → Isoleret|4x LM393 + 2x PC847 (quad opto)|Måler strømfald over dioder i J-ledningen|
+|250 kbit/s Data|Flydende 5 V → Isoleret|Komparator + 1x 6N137|Sender 250 kbit/s UART/RailCom-strøm over spærren|
+|Logik & Kommunikation|System 3,3 V / 12 V GND|RP2040 + 3,3 V buck/LDO|Aflæser 8x besat + 250 kbit/s PIO → sender til ESP32-S3|
+
+Hvordan har du tænkt dig at koble de 4 stk. RP2040-kort sammen med din ESP32-S3 (f.eks. via UART/RS485, I2C eller SPI), og har du allerede styr på selve strømmålingskredsløbet til den 250 kbit/s RailCom-strøm?
+
+AI-svar kan indeholde fejl. Få flere oplysninger
