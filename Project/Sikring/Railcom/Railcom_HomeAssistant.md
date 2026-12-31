@@ -6,6 +6,7 @@
 2. [Railcom med RP2040.md](./Railcom_med_RP2040.md) er en del af denne fortælling
 3. [Railcom template for home assistant](./Railcom_HomeAssistant.md)
 4. [Railcom beregninger](./Railcom_beregninger.md)
+5. [Railcom-5V.md](./Railcom-5V.md)
 
 ## For mig ser du ud som en god ide hvis det on_value koden flyttes til Home Assistant som et enkelt script der kan kalder før tognr vises i display eller gemmes i variable.
 

@@ -6,8 +6,9 @@
 2. [Railcom med RP2040.md](./Railcom_med_RP2040.md) er en del af denne fortælling
 3. [Railcom template for home assistant](./Railcom_HomeAssistant.md)
 4. [Railcom beregninger](./Railcom_beregninger.md)
+5. [Railcom-5V.md](./Railcom-5V.md)
 
-## kan en lenz power booster være anbragt midt i forsynings kablerne J & K
+## Kan en lenz power booster være anbragt midt i forsynings kablerne J & K
 
 Ja, du kan godt anbringe boosteren fysisk midt på banen ved dine J- og K-kabler, men den må ikke kobles ind på selve J- og K-kablerne fra din centralstation.
 Det er faktisk en rigtig god idé at placere boosteren fysisk tæt på det afsnit af banen, den skal forsyne, fordi korte J- og K-ledninger mindsker spændingstab og elektrisk støj. Du skal blot være helt skarp på, hvordan den kobles til:
@@ -22,7 +23,7 @@ Hvis du vil være helt sikker på din opsætning, så fortæl mig gerne:
 * Om du bruger tilbagemeldingsmoduler (som LB101) på banen
 Så kan jeg tjekke de præcise tilslutninger for dit udstyr.
 
-## jeg er ved at bygge railcom monduel
+## Jeg er ved at bygge Railcom-mondul
 
 Ja, når du bygger med RailCom, er det stadig præcis samme princip: Boosteren må ikke kobles ind på J- og K-ledningerne fra centralen, men skal have sit eget isolerede baneafsnit – og dit RailCom-modul skal sidde efter boosteren (mellem boosteren og skinnerne).
 Når du arbejder med RailCom og Lenz-boostere, er der tre helt afgørende ting, du skal være opmærksom på, for at det virker:
@@ -50,7 +51,7 @@ Spændende projekt! Hvis du vil have sparring på selve opbygningen, så fortæl
 * Hvilken Lenz-booster (f.eks. LV102 eller LV103) der skal forsyne den
 Så kan jeg hjælpe med at tjekke, om tilslutningen og cutout-signalet spiller sammen.
 
-## mine j & K kabler føres ud til flere mindre afsnit, med hver sin railcom og sporbesat sensor
+## Mine J & K kabler føres ud til flere mindre afsnit, med hver sin railcom og sporbesat sensor
 
 Ja, i din opbygning med mange mindre blokafsnit fungerer det rigtig godt at anbringe boosteren fysisk midt ude ved fordelingpunktet – men alle de blokke, som boosteren forsyner, skal kobles udelukkende på boosterens J og K (og altså helt adskilles fra centralstationens J og K).
 Når du kombinerer booster, sporbesatmelder og RailCom i mange små afsnit, er den elektriske rækkefølge og adskillelsen mellem grupperne helt afgørende.
@@ -75,7 +76,7 @@ Det lyder som en rigtig gennemført blok-opbygning! Hvis du vil have et ekstra t
 * Hvilken tilbagemeldingsbus du bruger ind til styringen (f.eks. RS-bus, LocoNet eller BiDiB)
 Så kan jeg hjælpe med at sikre, at stel/masse-forbindelserne mellem booster og tilbagemeldingsbus ikke laver en uønsket stelsløjfe.
 
-## jeg vil læse railcom infor over 1,5 R modstand ind i en opamp og optokobler
+## Jeg vil læse Railcom-info over 1,5 R modstand ind i en opamp og optokobler
 
 Ja, en 1,5 Ω shunt-modstand kombineret med en op-amp og en optokobler er en klassisk og velfungerende opbygning til en RailCom-detektor – men der er tre kritiske krav til hastighed, overspændingsbeskyttelse og nul-reference, du skal have styr på, for at det virker.
 
@@ -105,7 +106,7 @@ Hvis du vil, kan vi kigge nærmere på selve kredsløbet:
 * Om modulet kun skal læse RailCom-data, eller om du også bruger den samme 1,5 Ω modstand til sporbesat-detektering
 Så kan jeg hjælpe med at tjekke modstandsværdier og tærskelspændinger til din opstilling.
 
-## er det en ide med en højere modstands værdi
+## Er det en ide med en højere modstands værdi?
 
 Nej, som udgangspunkt er det ikke en god idé at gå særlig meget højere op end 1,5 Ω – faktisk ligger standarden i de fleste gennemprøvede RailCom-detektorer på mellem 1,0 Ω og 2,2 Ω.
 Hvis du hæver modstanden (f.eks. til 4,7 Ω eller 10 Ω), får du ganske vist et højere spændingssignal til din op-amp, men det giver tre alvorlige ulemper i praksis:
@@ -128,7 +129,7 @@ Selvom du sætter antiparallelle dioder (0,7 V) hen over modstanden til at tage 
 
 En højere modstand gør ikke bare dit ønskede RailCom-signal større – det forstærker også den elektriske støj fra skinnerne, motorbørster og kondensatorer i vognene præcis lige så meget. Signal-støj-forholdet (SNR) bliver altså ikke bedre af at øge modstanden.
 
-## Hvornår giver det mening at ændre lidt på værdien?
+### Hvornår giver det mening at ændre lidt på værdien?
 
 * Hold dig på 1,5 Ω (eller op til 2,2 Ω): Det giver et fint arbejdsområde på 35–65 mV ved 25–30 mA RailCom-strøm. Med en fornuftig op-amp (som f.eks. LM358, MCP6002 eller TLV2372) forstærket 20–50 gange, har du over 1 volt rent signal at arbejde med ind i en komparator eller direkte mod optokoblerens LED.
 * Husk belastningsmodstanden (Lenz-kravet): I selve boosteren (f.eks. en Lenz LV102/LV103) sidder der allerede en indbygget shunt-modstand på ca. 1,5–2,2 Ω til at skabe selve RailCom-cutout'et. Jo højere modstand du lægger oveni ude i hvert blokafsnit, jo mere dæmper du det samlede kredsløb.
@@ -137,7 +138,7 @@ Hvis du vil være helt sikker på, at dit signal bliver rent og stabilt ved 1,5 
 * Om du kobler op-ampens udgang direkte på optokobleren, eller om der sidder en komparator/Schmitt-trigger imellem
 Så kan jeg hjælpe med at tjekke forstærkningen og sikre, at støj fra motorer ikke giver falske start-bits på din UART.
 
-## hvad me lm 393 og 339
+## Hvad med LM393 eller LM339?
 
 Ja, både LM393 (dobbelt) og LM339 (quad) er rigtig gode og gennemprøvede valg til formålet – faktisk bruges LM393 i mange populære DIY RailCom-detektorer (bl.a. OpenDCC og Arcomora).
 Fordi både LM393 og LM339 er komparatorer (og ikke lineære op-amps), fungerer de perfekt til at omsætte de små 15–45 mV RailCom-pulser over din 1,5 Ω modstand direkte til et skarpt digitalt signal ind i din optokobler.
@@ -172,7 +173,7 @@ Vil du have mig til at skitsere de præcise modstandsværdier omkring LM393/LM33
 * Om du forsyner komparatoren med 5 V eller 3,3 V
 Så kan jeg regne de nøjagtige modstande ud til spændingsdeler, hysterese og LED-strøm.
 
-## hvis jeg vil hente sporbesat information over den samme 1,5 r modstand hvordan skal det så forbindes
+## Hvis jeg vil hente sporbesat information over den samme 1,5R modstand hvordan skal det så forbindes?
 
 Det kan du sagtens – og fordi du allerede bruger en LM393 (2 komparatorer) eller LM339 (4 komparatorer), kan du lade den ene komparator læse det hurtige RailCom-signal og den anden komparator læse sporbesat-signalet over den præcis samme 1,5 Ω modstand.
 
@@ -213,14 +214,13 @@ Hvis du også fortæller:
 * Hvilken mikrocontroller/bus der modtager signalerne på den anden side af optokoblerne
 Så kan jeg tegne den præcise kobling med modstande og kondensatorer mellem de to komparatorer.
 
-### modstande på akslerne er 2K ohm
+### Modstande på akslerne er 2K ohm
 
 Med 2 kΩ modstande på akslerne behøver du ingen ekstra forforstærker – en LM393 eller LM339 kan måle det direkte over din 1,5 Ω modstand med stor sikkerhed.
 
 Ved en typisk DCC-spænding på ca. 15–16 V giver én enkelt aksel med 2 kΩ nemlig:
 
 $$\frac{15\text{ V}}{2000\text{ }\Omega} = 7,5\text{ mA}$$
-
 
 Over din 1,5 Ω modstand giver de 7,5 mA et spændingsfald på ca. 11,25 mV (og ved 18 V spor-spænding hele 13,5 mV). Det ligger et godt stykke over LM393/LM339's interne offset-spænding (maks. 5 mV), så det giver et klippefast signal! (Husk blot, at 2 kΩ ved 16 V afsætter ca. 0,13 W varme i akslen, så 0,25 W SMD-modstande på hjulsættene holder fint til det).
 
@@ -242,7 +242,7 @@ Her er den præcise opbygning til én kanal med en LM393 (eller en halv LM339), 
    * Hvorfor det virker så godt: Kondensatoren oplades i den halvperiode, hvor strømmen løber den rigtige vej gennem 1,5 Ω modstanden, og holder spændingen oppe over 7,3 mV i den modsatte halvperiode (samt under det korte RailCom-cutout og ved kortvarigt snavs på skinnerne). Dermed får du en helt rolig, flimmerfri sporbesat-melding uden at miste følsomhed.
    * Udgang: Til katoden på en standard optokobler (f.eks. PC817 / LTV-817) med 1 kΩ fra anode til +5 V.
 
-## hvis jeg kun bruger 2 dioder i antiparalel i stedet for 4 dioder over de 1,5 R, hvad vil det ændre
+## Hvis jeg kun bruger 2 dioder i antiparalel i stedet for 4 dioder over de 1,5 R, hvad vil det ændre?
 
 Med 2 dioder i antiparallel i stedet for 4 (altså 1 diode i hver retning i stedet for 2 i serie i hver retning) begrænses spændingsfaldet over din 1,5 Ω modstand til ca. ±0,7 V i stedet for ±1,4 V – hvilket faktisk kun er en fordel for både dig og dine tog.
 Der er ingen grund til at bruge 4 dioder (to i serie i hver retning), når du allerede måler med en følsom komparator som LM393/LM339. Her er præcis hvad forskellen gør i praksis:
@@ -262,7 +262,10 @@ Der er ingen grund til at bruge 4 dioder (to i serie i hver retning), når du al
 
 * Både dit RailCom-signal (ca. 35–45 mV) og din 2 kΩ modstandsaksel (ca. 11–13 mV) ligger langt under 0,7 V. Dioderne er derfor fuldstændig lukkede og "usynlige" ved disse små signaler, uanset om du bruger 2 eller 4 dioder.
 * Husk blot strømstyrken på dioderne: Vælg ensretterdioder på mindst 3 A (f.eks. 1N5401 eller 1N5404), så de kan holde til den fulde kortslutningsstrøm fra din Lenz-booster, indtil boosteren slår fra! (En lille 1 A diode som 1N4004 kan brænde over ved en kortslutning fra en 3–5 A booster).
+
 Det er en rigtig god forenkling – 2 stk. 1N5401 (3 A) er både billigere, køligere og skåner din LM393/LM339 bedre end 4 dioder.
+
 Hvis du mangler de sidste brikker til printudlægget, kan vi kigge på:
-Hvordan du laver den flydende 5 V strømforsyning fra boosterens J/K-ledning til LM393 og optokoblerneEn komplet stykliste / pinout-oversigt for en 1- eller 2-kanals blokdetektor
+
+* Hvordan du laver den flydende 5 V strømforsyning fra boosterens J/K-ledning til LM393 og optokoblerneEn komplet stykliste / pinout-oversigt for en 1- eller 2-kanals blokdetektor
 AI-svar kan indeholde fejl. Få flere oplysninger
